@@ -1,0 +1,9 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/ScreenRec.App/ScreenRec.App.csproj" />
+    <Project Path="src/ScreenRec.Core/ScreenRec.Core.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/ScreenRec.Tests/ScreenRec.Tests.csproj" />
+  </Folder>
+</Solution>

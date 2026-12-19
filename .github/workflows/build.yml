@@ -1,0 +1,50 @@
+name: build
+
+on:
+  push:
+    branches: [main]
+    paths-ignore:
+      - '**.md'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: build-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: windows-latest
+    timeout-minutes: 50
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v6
+
+      - name: Build, test, package
+        id: ci
+        shell: pwsh
+        continue-on-error: true
+        run: ./tools/ci.ps1 -Version "0.1.0-build.${{ github.run_number }}" -Tag "build-${{ github.run_number }}"
+
+      - name: Publish logs (ci-logs branch)
+        if: always()
+        shell: pwsh
+        run: ./tools/push-logs.ps1
+
+      - name: Release
+        if: steps.ci.outcome == 'success' && github.ref == 'refs/heads/main'
+        shell: pwsh
+        run: |
+          $tag = "build-${{ github.run_number }}"
+          $notes = "自動ビルド $tag（ScreenRec 0.1.0-build.${{ github.run_number }}）。zip を展開して、ScreenRec フォルダーの中の ScreenRec.exe を起動します。"
+          gh release create $tag "ScreenRec-$tag.zip" --title $tag --notes $notes --target "${{ github.sha }}"
+
+      - name: Result
+        if: steps.ci.outcome != 'success'
+        shell: pwsh
+        run: |
+          Write-Host '::error::build or tests failed. See the summary above and the ci-logs branch.'
+          exit 1
