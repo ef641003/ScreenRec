@@ -1,0 +1,10 @@
+environment            OK                           4.2s
+fetch ffmpeg           OK                          14.0s
+build tests            OK                          14.9s
+build app              OK                          13.7s
+unit tests             OK                           1.9s
+ffmpeg tests           OK                          61.0s
+windows tests          OK                          67.6s
+publish                OK                           3.3s
+app self-check         FAILED (informational)      34.4s
+package                OK                           8.2s

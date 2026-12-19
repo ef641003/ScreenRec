@@ -1,0 +1,75 @@
+==== 2026-12-19 05:49:26 音声 ====
+ffmpeg.exe -hide_banner -y -nostats -loglevel info -progress pipe:1 -stats_period 0.5 -probesize 32 -analyzeduration 0 -f f32le -ar 48000 -ch_layout stereo -i \\.\pipe\screenrec_6552_568585d2e9344b608dc58dcf011cdcab_0 -filter_complex [0:a]aresample=48000,aformat=sample_fmts=fltp:channel_layouts=stereo[a] -map [a] -c:a aac -b:a 160k -ar 48000 -ac 2 -f mp4 -movflags +delay_moov+default_base_moof -frag_duration 1000000 -flush_packets 1 D:\a\_temp\test-out\rec_fallback\rec_20261219_054926.recording.m4a
+==== 2026-12-19 05:49:26 映像 X11Grab / libx264 v0 ====
+ffmpeg.exe -hide_banner -y -nostats -loglevel info -progress pipe:1 -stats_period 0.5 -copyts -f x11grab -framerate 30 -draw_mouse 1 -video_size 640x360 -i :99+0,0 -filter_complex "[0:v]setpts='(T-1797659366.164440)/TB',fps=30:start_time=0,crop=w='trunc(iw/2)*2':h='trunc(ih/2)*2':x=0:y=0,scale=out_color_matrix=bt709:out_range=tv,format=yuv420p[v]" -map [v] -c:v libx264 -preset veryfast -crf 23 -profile:v high -bf 0 -g 60 -colorspace bt709 -color_primaries bt709 -color_trc bt709 -color_range tv -f mp4 -movflags +frag_keyframe+delay_moov+default_base_moof -flush_packets 1 D:\a\_temp\test-out\rec_fallback\rec_20261219_054926.recording.mp4
+05:49:26.209 [音声] ffmpeg stats and -progress period set to 0.5.
+05:49:26.209 [映像 X11Grab / libx264 v0] ffmpeg stats and -progress period set to 0.5.
+05:49:26.210 [音声] Input #0, f32le, from '\\.\pipe\screenrec_6552_568585d2e9344b608dc58dcf011cdcab_0':
+05:49:26.210 [音声]   Duration: N/A, bitrate: 3072 kb/s
+05:49:26.210 [音声]   Stream #0:0: Audio: pcm_f32le, 48000 Hz, stereo, flt, 3072 kb/s
+05:49:26.210 [映像 X11Grab / libx264 v0] [in#0 @ 000001d352808dc0] Unknown input format: 'x11grab'
+05:49:26.210 [映像 X11Grab / libx264 v0] Error opening input file :99+0,0.
+05:49:26.210 [映像 X11Grab / libx264 v0] Error opening input files: Invalid argument
+05:49:26.211 [音声] Stream mapping:
+05:49:26.211 [音声]   Stream #0:0 (pcm_f32le) -> aresample:default
+05:49:26.211 [音声]   aformat:default -> Stream #0:0 (aac)
+05:49:26.211 [音声] Press [q] to stop, [?] for help
+==== 2026-12-19 05:49:26 音声 ====
+ffmpeg.exe -hide_banner -y -nostats -loglevel info -progress pipe:1 -stats_period 0.5 -probesize 32 -analyzeduration 0 -f f32le -ar 48000 -ch_layout stereo -i \\.\pipe\screenrec_6552_42bb0e96a5524d308dcb819a80e09733_0 -filter_complex [0:a]aresample=48000,aformat=sample_fmts=fltp:channel_layouts=stereo[a] -map [a] -c:a aac -b:a 160k -ar 48000 -ac 2 -f mp4 -movflags +delay_moov+default_base_moof -frag_duration 1000000 -flush_packets 1 D:\a\_temp\test-out\rec_fallback\rec_20261219_054926.recording.m4a
+==== 2026-12-19 05:49:26 映像 TestSrc / libx264 v0 ====
+ffmpeg.exe -hide_banner -y -nostats -loglevel info -progress pipe:1 -stats_period 0.5 -re -f lavfi -i testsrc2=size=640x360:rate=30 -filter_complex "[0:v]setpts='(T+st(1,if(eq(N,0),time(0)-1797659366.239334-T,if(lt(T-STARTT,2),min(ld(1),time(0)-1797659366.239334-T),ld(1)))))/TB',fps=30:start_time=0,crop=w='trunc(iw/2)*2':h='trunc(ih/2)*2':x=0:y=0,scale=out_color_matrix=bt709:out_range=tv,format=yuv420p[v]" -map [v] -c:v libx264 -preset veryfast -crf 23 -profile:v high -bf 0 -g 60 -colorspace bt709 -color_primaries bt709 -color_trc bt709 -color_range tv -f mp4 -movflags +frag_keyframe+delay_moov+default_base_moof -flush_packets 1 D:\a\_temp\test-out\rec_fallback\rec_20261219_054926.recording.mp4
+05:49:26.285 [音声] ffmpeg stats and -progress period set to 0.5.
+05:49:26.285 [映像 TestSrc / libx264 v0] ffmpeg stats and -progress period set to 0.5.
+05:49:26.286 [音声] Input #0, f32le, from '\\.\pipe\screenrec_6552_42bb0e96a5524d308dcb819a80e09733_0':
+05:49:26.286 [音声]   Duration: N/A, bitrate: 3072 kb/s
+05:49:26.286 [音声]   Stream #0:0: Audio: pcm_f32le, 48000 Hz, stereo, flt, 3072 kb/s
+05:49:26.287 [音声] Stream mapping:
+05:49:26.287 [音声]   Stream #0:0 (pcm_f32le) -> aresample:default
+05:49:26.287 [音声]   aformat:default -> Stream #0:0 (aac)
+05:49:26.287 [音声] Press [q] to stop, [?] for help
+05:49:26.289 [映像 TestSrc / libx264 v0] Input #0, lavfi, from 'testsrc2=size=640x360:rate=30':
+05:49:26.289 [映像 TestSrc / libx264 v0]   Duration: N/A, start: 0.000000, bitrate: N/A
+05:49:26.289 [映像 TestSrc / libx264 v0]   Stream #0:0: Video: wrapped_avframe, yuv420p, 640x360 [SAR 1:1 DAR 16:9], 30 fps, 30 tbr, 30 tbn
+05:49:26.290 [映像 TestSrc / libx264 v0] Stream mapping:
+05:49:26.290 [映像 TestSrc / libx264 v0]   Stream #0:0 (wrapped_avframe) -> setpts:default
+05:49:26.290 [映像 TestSrc / libx264 v0]   format:default -> Stream #0:0 (libx264)
+05:49:26.290 [映像 TestSrc / libx264 v0] Press [q] to stop, [?] for help
+05:49:26.295 [映像 TestSrc / libx264 v0] [libx264 @ 00000245db715b40] using SAR=1/1
+05:49:26.295 [映像 TestSrc / libx264 v0] [libx264 @ 00000245db715b40] using cpu capabilities: MMX2 SSE2Fast SSSE3 SSE4.2 AVX FMA3 BMI2 AVX2 AVX512
+05:49:26.297 [映像 TestSrc / libx264 v0] [libx264 @ 00000245db715b40] profile High, level 3.0, 4:2:0, 8-bit
+05:49:26.297 [映像 TestSrc / libx264 v0] [libx264 @ 00000245db715b40] 264 - core 165 - H.264/MPEG-4 AVC codec - Copyleft 2003-2025 - http://www.videolan.org/x264.html - options: cabac=1 ref=1 deblock=1:0:0 analyse=0x3:0x113 me=hex subme=2 psy=1 psy_rd=1.00:0.00 mixed_ref=0 me_range=16 chroma_me=1 trellis=0 8x8dct=1 cqm=0 deadzone=21,11 fast_pskip=1 chroma_qp_offset=0 threads=6 lookahead_threads=2 sliced_threads=0 nr=0 decimate=1 interlaced=0 bluray_compat=0 constrained_intra=0 bframes=0 weightp=1 keyint=60 keyint_min=6 scenecut=40 intra_refresh=0 rc_lookahead=10 rc=crf mbtree=1 crf=23.0 qcomp=0.60 qpmin=0 qpmax=69 qpstep=4 ip_ratio=1.40 aq=1:1.00
+05:49:26.298 [映像 TestSrc / libx264 v0] Output #0, mp4, to 'D:\a\_temp\test-out\rec_fallback\rec_20261219_054926.recording.mp4':
+05:49:26.298 [映像 TestSrc / libx264 v0]   Metadata:
+05:49:26.298 [映像 TestSrc / libx264 v0]     encoder         : Lavf63.16.100
+05:49:26.298 [映像 TestSrc / libx264 v0]   Stream #0:0: Video: h264 (avc1 / 0x31637661), yuv420p(tv, bt709/unknown/unknown, progressive), 640x360 [SAR 1:1 DAR 16:9], q=2-31, 30 fps, 15360 tbn
+05:49:26.298 [映像 TestSrc / libx264 v0]     Metadata:
+05:49:26.298 [映像 TestSrc / libx264 v0]       encoder         : Lavc63.24.100 libx264
+05:49:26.298 [映像 TestSrc / libx264 v0]     Side data:
+05:49:26.298 [映像 TestSrc / libx264 v0]       CPB properties: bitrate max/min/avg: 0/0/0 buffer size: 0 vbv_delay: N/A
+05:49:26.492 [音声] Output #0, mp4, to 'D:\a\_temp\test-out\rec_fallback\rec_20261219_054926.recording.m4a':
+05:49:26.492 [音声]   Metadata:
+05:49:26.492 [音声]     encoder         : Lavf63.16.100
+05:49:26.492 [音声]   Stream #0:0: Audio: aac (LC) (mp4a / 0x6134706D), 48000 Hz, stereo, fltp, 160 kb/s
+05:49:26.492 [音声]     Metadata:
+05:49:26.492 [音声]       encoder         : Lavc63.24.100 aac
+05:49:30.318 [映像 TestSrc / libx264 v0] 
+05:49:30.318 [映像 TestSrc / libx264 v0] 
+05:49:30.318 [映像 TestSrc / libx264 v0] [q] command received. Exiting.
+05:49:30.318 [映像 TestSrc / libx264 v0] 
+05:49:30.347 [映像 TestSrc / libx264 v0] [out#0/mp4 @ 00000245db7033c0] video:452KiB audio:0KiB subtitle:0KiB other streams:0KiB global headers:0KiB muxing overhead: 0.377474%
+05:49:30.347 [映像 TestSrc / libx264 v0] frame=  122 fps= 30 q=-1.0 Lsize=     453KiB time=00:00:04.06 bitrate= 913.4kbits/s speed=   1x elapsed=0:00:04.05    
+05:49:30.347 [映像 TestSrc / libx264 v0] [libx264 @ 00000245db715b40] frame I:3     Avg QP:13.15  size:  8689
+05:49:30.347 [映像 TestSrc / libx264 v0] [libx264 @ 00000245db715b40] frame P:119   Avg QP:19.03  size:  3663
+05:49:30.347 [映像 TestSrc / libx264 v0] [libx264 @ 00000245db715b40] mb I  I16..4: 80.4%  3.0% 16.6%
+05:49:30.347 [映像 TestSrc / libx264 v0] [libx264 @ 00000245db715b40] mb P  I16..4:  5.9%  0.9%  1.1%  P16..4:  7.6%  3.9%  2.3%  0.0%  0.0%    skip:78.5%
+05:49:30.347 [映像 TestSrc / libx264 v0] [libx264 @ 00000245db715b40] 8x8 transform intra:9.0% inter:9.8%
+05:49:30.347 [映像 TestSrc / libx264 v0] [libx264 @ 00000245db715b40] coded y,uvDC,uvAC intra: 18.9% 36.5% 31.6% inter: 3.5% 8.4% 6.5%
+05:49:30.347 [映像 TestSrc / libx264 v0] [libx264 @ 00000245db715b40] i16 v,h,dc,p: 87%  9%  3%  0%
+05:49:30.347 [映像 TestSrc / libx264 v0] [libx264 @ 00000245db715b40] i8 v,h,dc,ddl,ddr,vr,hd,vl,hu: 17% 21% 40%  6%  2%  2%  2%  3%  5%
+05:49:30.347 [映像 TestSrc / libx264 v0] [libx264 @ 00000245db715b40] i4 v,h,dc,ddl,ddr,vr,hd,vl,hu: 22% 19% 22%  9%  5%  4%  6%  7%  6%
+05:49:30.347 [映像 TestSrc / libx264 v0] [libx264 @ 00000245db715b40] i8c dc,h,v,p: 62% 12% 25%  1%
+05:49:30.347 [映像 TestSrc / libx264 v0] [libx264 @ 00000245db715b40] Weighted P-Frames: Y:0.0% UV:0.0%
+05:49:30.347 [映像 TestSrc / libx264 v0] [libx264 @ 00000245db715b40] kb/s:908.73
+05:49:30.403 [音声] [out#0/mp4 @ 0000025f2a12bac0] video:0KiB audio:64KiB subtitle:0KiB other streams:0KiB global headers:0KiB muxing overhead: 3.383103%
+05:49:30.403 [音声] size=      66KiB time=00:00:04.05 bitrate= 133.6kbits/s speed=0.985x elapsed=0:00:04.11    
+05:49:30.403 [音声] [aac @ 0000025f2a12cc80] Qavg: 25.854  Tr: 1.6%  TNS(L): 24.9%  TNS(S): 0.0%  M/S: 61.3%  I/S: 38.7%  PNS: 0.0%

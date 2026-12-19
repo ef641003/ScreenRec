@@ -1,0 +1,4 @@
+ddagrab 60fps: 測定できず（開始できない: DdaGrab + libx264: FFmpeg（映像）が終了しました（コード -1313558101）。Device creation failed: -1313558101. / Failed to set value 'd3d11va=cap:0' for option 'init_hw_device': Unknown error occurred / Error parsing global options: Unknown error occurred）
+gfxcapture 60fps: 測定できず（開始できない: GfxCapture + libx264: FFmpeg（映像）が終了しました（コード -1313558101）。Device creation failed: -1313558101. / Failed to set value 'd3d11va=cap' for option 'init_hw_device': Unknown error occurred / Error parsing global options: Unknown error occurred）
+gdigrab 60fps: 映像の遅れ 中央値 -9.3 ms（最小 -25.9 / 最大 7.4、10 回）（点滅 10 回・音 10 回）
+gdigrab 30fps: 映像の遅れ 中央値 -4.0 ms（最小 -4.0 / 最大 29.4、9 回）（点滅 9 回・音 10 回）

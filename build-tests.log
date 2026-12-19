@@ -1,0 +1,11 @@
+  Determining projects to restore...
+  Restored D:\a\ScreenRec\ScreenRec\src\ScreenRec.Core\ScreenRec.Core.csproj (in 149 ms).
+  Restored D:\a\ScreenRec\ScreenRec\tests\ScreenRec.Tests\ScreenRec.Tests.csproj (in 166 ms).
+  ScreenRec.Core -> D:\a\ScreenRec\ScreenRec\src\ScreenRec.Core\bin\Release\net10.0\ScreenRec.Core.dll
+  ScreenRec.Tests -> D:\a\ScreenRec\ScreenRec\tests\ScreenRec.Tests\bin\Release\net10.0\ScreenRec.Tests.dll
+
+Build succeeded.
+    0 Warning(s)
+    0 Error(s)
+
+Time Elapsed 00:00:10.80

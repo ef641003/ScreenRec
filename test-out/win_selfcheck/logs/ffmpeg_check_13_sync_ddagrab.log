@@ -1,0 +1,18 @@
+==== 2026-12-19 05:50:46 音声 ====
+ffmpeg.exe -hide_banner -y -nostats -loglevel info -progress pipe:1 -stats_period 0.5 -probesize 32 -analyzeduration 0 -f f32le -ar 48000 -ch_layout stereo -i \\.\pipe\screenrec_892_13f6f1235a6747848d49acee3adf9986_0 -filter_complex [0:a]aresample=48000,aformat=sample_fmts=fltp:channel_layouts=stereo[a] -map [a] -c:a aac -b:a 160k -ar 48000 -ac 2 -f mp4 -movflags +delay_moov+default_base_moof -frag_duration 1000000 -flush_packets 1 D:\a\_temp\test-out\win_selfcheck\work\check_13_sync_ddagrab.recording.m4a
+==== 2026-12-19 05:50:46 映像 DdaGrab / libx264 v0 ====
+ffmpeg.exe -hide_banner -y -nostats -loglevel info -progress pipe:1 -stats_period 0.5 -init_hw_device d3d11va=cap:0 -filter_hw_device cap -filter_complex "ddagrab=output_idx=0:framerate=60:draw_mouse=1:video_size=480x360:offset_x=40:offset_y=40,setpts='(T+st(1,if(eq(N,0),time(0)-1797659446.537068-T,if(lt(T-STARTT,2),min(ld(1),time(0)-1797659446.537068-T),ld(1)))))/TB',hwdownload,format=bgra,fps=60:start_time=0,crop=w='trunc(iw/2)*2':h='trunc(ih/2)*2':x=0:y=0,scale=out_color_matrix=bt709:out_range=tv,format=yuv420p[v]" -map [v] -c:v libx264 -preset superfast -crf 23 -profile:v high -bf 0 -g 120 -colorspace bt709 -color_primaries bt709 -color_trc bt709 -color_range tv -f mp4 -movflags +frag_keyframe+delay_moov+default_base_moof -flush_packets 1 D:\a\_temp\test-out\win_selfcheck\work\check_13_sync_ddagrab.recording.mp4
+05:50:46.579 [音声] ffmpeg stats and -progress period set to 0.5.
+05:50:46.580 [映像 DdaGrab / libx264 v0] ffmpeg stats and -progress period set to 0.5.
+05:50:46.580 [音声] Input #0, f32le, from '\\.\pipe\screenrec_892_13f6f1235a6747848d49acee3adf9986_0':
+05:50:46.580 [音声]   Duration: N/A, bitrate: 3072 kb/s
+05:50:46.580 [音声]   Stream #0:0: Audio: pcm_f32le, 48000 Hz, stereo, flt, 3072 kb/s
+05:50:46.581 [音声] Stream mapping:
+05:50:46.581 [音声]   Stream #0:0 (pcm_f32le) -> aresample:default
+05:50:46.581 [音声]   aformat:default -> Stream #0:0 (aac)
+05:50:46.581 [音声] Press [q] to stop, [?] for help
+05:50:46.587 [映像 DdaGrab / libx264 v0] [D3D11VA @ 000001efba18b8c0] Using device 1414:008c (Microsoft Basic Render Driver).
+05:50:46.590 [映像 DdaGrab / libx264 v0] [D3D11VA @ 000001efba18b8c0] Failed to create Direct3D device (887a0004)
+05:50:46.590 [映像 DdaGrab / libx264 v0] Device creation failed: -1313558101.
+05:50:46.590 [映像 DdaGrab / libx264 v0] Failed to set value 'd3d11va=cap:0' for option 'init_hw_device': Unknown error occurred
+05:50:46.590 [映像 DdaGrab / libx264 v0] Error parsing global options: Unknown error occurred

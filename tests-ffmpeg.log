@@ -1,0 +1,25 @@
+試験 11 件（分類: ffmpeg）
+           ffmpeg version n9.1-55-g7b14643730-20261218 Copyright (c) 2000-2026 the FFmpeg developers | ddagrab=True gfxcapture=True(dup=False) gdigrab=True x11grab=False encoders=235
+           使えるエンコーダー: libx264(v0)
+  [OK]     FfmpegIntegrationTests.Capabilities_And_Encoders_AreDetected (521 ms)
+           mov,mp4,m4a,3gp,3g2,mj2 5.17s 656 KB | h264 640x360 30fps | aac 48000Hz 2ch
+           音声: packets=526 reanchors=0 zeroFilled=0 inserted=0 dropped=0 adjusted=382 overflow=0
+  [OK]     FfmpegIntegrationTests.Record_TestSource_WithTone_ProducesValidMp4 (5596 ms)
+           440Hz=0.300 1000Hz=0.300
+  [OK]     FfmpegIntegrationTests.Record_TwoAudioSources_AreMixed (5463 ms)
+  [OK]     FfmpegIntegrationTests.Record_WithoutAudio_IsVideoOnly (3708 ms)
+  [OK]     FfmpegIntegrationTests.Record_FallsBack_WhenFirstBackendFails (4480 ms)
+  [OK]     FfmpegIntegrationTests.Record_Fails_Cleanly_WhenNothingWorks (89 ms)
+           TrimCopy: mov,mp4,m4a,3gp,3g2,mj2 3.03s 2.8 MB | h264 1280x720 30fps | aac 48000Hz 2ch
+           TrimAccurate: mov,mp4,m4a,3gp,3g2,mj2 3.00s 1.7 MB | h264 1280x720 30fps | aac 48000Hz 2ch
+           LightMp4: mov,mp4,m4a,3gp,3g2,mj2 3.00s 155 KB | h264 640x360 30fps | aac 48000Hz 2ch
+           Gif: gif 3.00s 222 KB | gif 320x180 10fps | 音声なし
+  [OK]     FfmpegIntegrationTests.Export_AllKinds_ProducePlayableFiles (2670 ms)
+           復旧: mov,mp4,m4a,3gp,3g2,mj2 4.00s 441 KB | h264 640x360 30fps | 音声なし
+  [OK]     FfmpegIntegrationTests.Recovery_AfterKill_SalvagesRecordedPart (6628 ms)
+           復旧: mov,mp4,m4a,3gp,3g2,mj2 7.00s 786 KB | h264 640x360 30fps | aac 48000Hz 2ch
+  [OK]     FfmpegIntegrationTests.Recovery_OfInterruptedRecording_KeepsVideoAndAudio (8104 ms)
+  [OK]     FfmpegIntegrationTests.Stop_IsIdempotent_And_FinishedFiresOnce (23670 ms)
+  [対象外] FfmpegIntegrationTests.SelfTest_RunsEveryItem_OnThisMachine: Windows では windows 分類の試験で実行する
+
+結果: 成功 10 / 失敗 0 / 対象外 1（60.9 秒）

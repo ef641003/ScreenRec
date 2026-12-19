@@ -1,0 +1,21 @@
+10.0.405
+
+Caption     : Microsoft Windows Server 2025 Datacenter
+Version     : 10.0.26100
+BuildNumber : 26100
+
+
+
+Name                        : Microsoft Hyper-V Video
+DriverVersion               : 10.0.26100.1150
+CurrentHorizontalResolution : 1024
+CurrentVerticalResolution   : 768
+CurrentRefreshRate          : 1
+
+
+
+
+Name                      : INTEL(R) XEON(R) PLATINUM 8573C
+NumberOfLogicalProcessors : 4
+
+

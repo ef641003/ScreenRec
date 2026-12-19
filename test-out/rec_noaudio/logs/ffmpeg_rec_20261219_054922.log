@@ -1,0 +1,40 @@
+==== 2026-12-19 05:49:22 映像 TestSrc / libx264 v0 ====
+ffmpeg.exe -hide_banner -y -nostats -loglevel info -progress pipe:1 -stats_period 0.5 -re -f lavfi -i testsrc2=size=640x360:rate=60 -filter_complex "[0:v]setpts='(T+st(1,if(eq(N,0),time(0)-1797659362.455836-T,if(lt(T-STARTT,2),min(ld(1),time(0)-1797659362.455836-T),ld(1)))))/TB',fps=60:start_time=0,crop=w='trunc(iw/2)*2':h='trunc(ih/2)*2':x=0:y=0,scale=out_color_matrix=bt709:out_range=tv,format=yuv420p[v]" -map [v] -c:v libx264 -preset superfast -crf 23 -profile:v high -bf 0 -g 120 -colorspace bt709 -color_primaries bt709 -color_trc bt709 -color_range tv -f mp4 -movflags +frag_keyframe+delay_moov+default_base_moof -flush_packets 1 D:\a\_temp\test-out\rec_noaudio\rec_20261219_054922.recording.mp4
+05:49:22.496 [映像 TestSrc / libx264 v0] ffmpeg stats and -progress period set to 0.5.
+05:49:22.499 [映像 TestSrc / libx264 v0] Input #0, lavfi, from 'testsrc2=size=640x360:rate=60':
+05:49:22.499 [映像 TestSrc / libx264 v0]   Duration: N/A, start: 0.000000, bitrate: N/A
+05:49:22.499 [映像 TestSrc / libx264 v0]   Stream #0:0: Video: wrapped_avframe, yuv420p, 640x360 [SAR 1:1 DAR 16:9], 60 fps, 60 tbr, 60 tbn
+05:49:22.500 [映像 TestSrc / libx264 v0] Stream mapping:
+05:49:22.500 [映像 TestSrc / libx264 v0]   Stream #0:0 (wrapped_avframe) -> setpts:default
+05:49:22.500 [映像 TestSrc / libx264 v0]   format:default -> Stream #0:0 (libx264)
+05:49:22.500 [映像 TestSrc / libx264 v0] Press [q] to stop, [?] for help
+05:49:22.505 [映像 TestSrc / libx264 v0] [libx264 @ 000002586ba2ef80] using SAR=1/1
+05:49:22.505 [映像 TestSrc / libx264 v0] [libx264 @ 000002586ba2ef80] using cpu capabilities: MMX2 SSE2Fast SSSE3 SSE4.2 AVX FMA3 BMI2 AVX2 AVX512
+05:49:22.508 [映像 TestSrc / libx264 v0] [libx264 @ 000002586ba2ef80] profile High, level 3.1, 4:2:0, 8-bit
+05:49:22.508 [映像 TestSrc / libx264 v0] [libx264 @ 000002586ba2ef80] 264 - core 165 - H.264/MPEG-4 AVC codec - Copyleft 2003-2025 - http://www.videolan.org/x264.html - options: cabac=1 ref=1 deblock=1:0:0 analyse=0x3:0x3 me=dia subme=1 psy=1 psy_rd=1.00:0.00 mixed_ref=0 me_range=16 chroma_me=1 trellis=0 8x8dct=1 cqm=0 deadzone=21,11 fast_pskip=1 chroma_qp_offset=0 threads=6 lookahead_threads=1 sliced_threads=0 nr=0 decimate=1 interlaced=0 bluray_compat=0 constrained_intra=0 bframes=0 weightp=1 keyint=120 keyint_min=12 scenecut=40 intra_refresh=0 rc=crf mbtree=0 crf=23.0 qcomp=0.60 qpmin=0 qpmax=69 qpstep=4 ip_ratio=1.40 aq=1:1.00
+05:49:22.508 [映像 TestSrc / libx264 v0] Output #0, mp4, to 'D:\a\_temp\test-out\rec_noaudio\rec_20261219_054922.recording.mp4':
+05:49:22.508 [映像 TestSrc / libx264 v0]   Metadata:
+05:49:22.508 [映像 TestSrc / libx264 v0]     encoder         : Lavf63.16.100
+05:49:22.508 [映像 TestSrc / libx264 v0]   Stream #0:0: Video: h264 (avc1 / 0x31637661), yuv420p(tv, bt709/unknown/unknown, progressive), 640x360 [SAR 1:1 DAR 16:9], q=2-31, 60 fps, 15360 tbn
+05:49:22.508 [映像 TestSrc / libx264 v0]     Metadata:
+05:49:22.508 [映像 TestSrc / libx264 v0]       encoder         : Lavc63.24.100 libx264
+05:49:22.508 [映像 TestSrc / libx264 v0]     Side data:
+05:49:22.508 [映像 TestSrc / libx264 v0]       CPB properties: bitrate max/min/avg: 0/0/0 buffer size: 0 vbv_delay: N/A
+05:49:26.032 [映像 TestSrc / libx264 v0] 
+05:49:26.032 [映像 TestSrc / libx264 v0] 
+05:49:26.032 [映像 TestSrc / libx264 v0] [q] command received. Exiting.
+05:49:26.032 [映像 TestSrc / libx264 v0] 
+05:49:26.038 [映像 TestSrc / libx264 v0] [out#0/mp4 @ 000002586b9cd240] video:1067KiB audio:0KiB subtitle:0KiB other streams:0KiB global headers:0KiB muxing overhead: 0.181540%
+05:49:26.038 [映像 TestSrc / libx264 v0] frame=  214 fps= 60 q=-1.0 Lsize=    1069KiB time=00:00:03.56 bitrate=2454.5kbits/s speed=1.01x elapsed=0:00:03.53    
+05:49:26.038 [映像 TestSrc / libx264 v0] [libx264 @ 000002586ba2ef80] frame I:2     Avg QP: 9.74  size: 11180
+05:49:26.038 [映像 TestSrc / libx264 v0] [libx264 @ 000002586ba2ef80] frame P:212   Avg QP:19.61  size:  5044
+05:49:26.038 [映像 TestSrc / libx264 v0] [libx264 @ 000002586ba2ef80] mb I  I16..4: 80.6%  2.4% 17.0%
+05:49:26.039 [映像 TestSrc / libx264 v0] [libx264 @ 000002586ba2ef80] mb P  I16..4:  6.1%  0.2%  0.2%  P16..4: 15.3%  0.0%  0.0%  0.0%  0.0%    skip:78.2%
+05:49:26.039 [映像 TestSrc / libx264 v0] [libx264 @ 000002586ba2ef80] 8x8 transform intra:3.6% inter:14.2%
+05:49:26.039 [映像 TestSrc / libx264 v0] [libx264 @ 000002586ba2ef80] coded y,uvDC,uvAC intra: 4.9% 23.8% 19.5% inter: 6.2% 12.9% 11.3%
+05:49:26.039 [映像 TestSrc / libx264 v0] [libx264 @ 000002586ba2ef80] i16 v,h,dc,p: 90%  7%  3%  0%
+05:49:26.039 [映像 TestSrc / libx264 v0] [libx264 @ 000002586ba2ef80] i8 v,h,dc,ddl,ddr,vr,hd,vl,hu: 18% 20% 28% 10%  3%  2%  7%  2% 10%
+05:49:26.039 [映像 TestSrc / libx264 v0] [libx264 @ 000002586ba2ef80] i4 v,h,dc,ddl,ddr,vr,hd,vl,hu: 37% 26% 17%  3%  3%  2%  5%  3%  4%
+05:49:26.039 [映像 TestSrc / libx264 v0] [libx264 @ 000002586ba2ef80] i8c dc,h,v,p: 55% 17% 27%  1%
+05:49:26.039 [映像 TestSrc / libx264 v0] [libx264 @ 000002586ba2ef80] Weighted P-Frames: Y:0.0% UV:0.0%
+05:49:26.039 [映像 TestSrc / libx264 v0] [libx264 @ 000002586ba2ef80] kb/s:2448.73

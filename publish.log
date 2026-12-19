@@ -1,0 +1,7 @@
+  Determining projects to restore...
+  Restored D:\a\ScreenRec\ScreenRec\src\ScreenRec.Core\ScreenRec.Core.csproj (in 255 ms).
+  Restored D:\a\ScreenRec\ScreenRec\src\ScreenRec.App\ScreenRec.App.csproj (in 279 ms).
+  ScreenRec.Core -> D:\a\ScreenRec\ScreenRec\src\ScreenRec.Core\bin\Release\net10.0\ScreenRec.Core.dll
+  ScreenRec.App -> D:\a\ScreenRec\ScreenRec\src\ScreenRec.App\bin\Release\net10.0-windows\win-x64\ScreenRec.dll
+  ScreenRec.App -> D:\a\ScreenRec\ScreenRec\dist\ScreenRec\
+published: 271 files, 319.5 MB

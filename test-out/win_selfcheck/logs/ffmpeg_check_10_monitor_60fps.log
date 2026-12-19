@@ -1,0 +1,94 @@
+==== 2026-12-19 05:50:29 音声 ====
+ffmpeg.exe -hide_banner -y -nostats -loglevel info -progress pipe:1 -stats_period 0.5 -probesize 32 -analyzeduration 0 -f f32le -ar 48000 -ch_layout stereo -i \\.\pipe\screenrec_892_9b035e7309bf4d1e99fe78a8983644aa_0 -filter_complex [0:a]aresample=48000,aformat=sample_fmts=fltp:channel_layouts=stereo[a] -map [a] -c:a aac -b:a 160k -ar 48000 -ac 2 -f mp4 -movflags +delay_moov+default_base_moof -frag_duration 1000000 -flush_packets 1 D:\a\_temp\test-out\win_selfcheck\work\check_10_monitor_60fps.recording.m4a
+==== 2026-12-19 05:50:29 映像 DdaGrab / libx264 v0 ====
+ffmpeg.exe -hide_banner -y -nostats -loglevel info -progress pipe:1 -stats_period 0.5 -init_hw_device d3d11va=cap:0 -filter_hw_device cap -filter_complex "ddagrab=output_idx=0:framerate=60:draw_mouse=1,setpts='(T+st(1,if(eq(N,0),time(0)-1797659429.592057-T,if(lt(T-STARTT,2),min(ld(1),time(0)-1797659429.592057-T),ld(1)))))/TB',hwdownload,format=bgra,fps=60:start_time=0,crop=w='trunc(iw/2)*2':h='trunc(ih/2)*2':x=0:y=0,scale=out_color_matrix=bt709:out_range=tv,format=yuv420p[v]" -map [v] -c:v libx264 -preset superfast -crf 23 -profile:v high -bf 0 -g 120 -colorspace bt709 -color_primaries bt709 -color_trc bt709 -color_range tv -f mp4 -movflags +frag_keyframe+delay_moov+default_base_moof -flush_packets 1 D:\a\_temp\test-out\win_selfcheck\work\check_10_monitor_60fps.recording.mp4
+05:50:29.636 [音声] ffmpeg stats and -progress period set to 0.5.
+05:50:29.636 [映像 DdaGrab / libx264 v0] ffmpeg stats and -progress period set to 0.5.
+05:50:29.637 [音声] Input #0, f32le, from '\\.\pipe\screenrec_892_9b035e7309bf4d1e99fe78a8983644aa_0':
+05:50:29.637 [音声]   Duration: N/A, bitrate: 3072 kb/s
+05:50:29.637 [音声]   Stream #0:0: Audio: pcm_f32le, 48000 Hz, stereo, flt, 3072 kb/s
+05:50:29.638 [音声] Stream mapping:
+05:50:29.638 [音声]   Stream #0:0 (pcm_f32le) -> aresample:default
+05:50:29.638 [音声]   aformat:default -> Stream #0:0 (aac)
+05:50:29.638 [音声] Press [q] to stop, [?] for help
+05:50:29.644 [映像 DdaGrab / libx264 v0] [D3D11VA @ 000001cc0391b780] Using device 1414:008c (Microsoft Basic Render Driver).
+05:50:29.647 [映像 DdaGrab / libx264 v0] [D3D11VA @ 000001cc0391b780] Failed to create Direct3D device (887a0004)
+05:50:29.647 [映像 DdaGrab / libx264 v0] Device creation failed: -1313558101.
+05:50:29.647 [映像 DdaGrab / libx264 v0] Failed to set value 'd3d11va=cap:0' for option 'init_hw_device': Unknown error occurred
+05:50:29.647 [映像 DdaGrab / libx264 v0] Error parsing global options: Unknown error occurred
+==== 2026-12-19 05:50:29 音声 ====
+ffmpeg.exe -hide_banner -y -nostats -loglevel info -progress pipe:1 -stats_period 0.5 -probesize 32 -analyzeduration 0 -f f32le -ar 48000 -ch_layout stereo -i \\.\pipe\screenrec_892_332ca4e0e9e74bee9c3ace22855dd10e_0 -filter_complex [0:a]aresample=48000,aformat=sample_fmts=fltp:channel_layouts=stereo[a] -map [a] -c:a aac -b:a 160k -ar 48000 -ac 2 -f mp4 -movflags +delay_moov+default_base_moof -frag_duration 1000000 -flush_packets 1 D:\a\_temp\test-out\win_selfcheck\work\check_10_monitor_60fps.recording.m4a
+==== 2026-12-19 05:50:29 映像 GfxCapture / libx264 v0 ====
+ffmpeg.exe -hide_banner -y -nostats -loglevel info -progress pipe:1 -stats_period 0.5 -init_hw_device d3d11va=cap -filter_hw_device cap -filter_complex "gfxcapture=hmonitor=65537:max_framerate=60:capture_cursor=1:width=-2:height=-2,setpts='(T+st(1,if(eq(N,0),time(0)-1797659429.665935-T,if(lt(T-STARTT,2),min(ld(1),time(0)-1797659429.665935-T),ld(1)))))/TB',hwdownload,format=bgra,fps=60:start_time=0,crop=w='trunc(iw/2)*2':h='trunc(ih/2)*2':x=0:y=0,scale=out_color_matrix=bt709:out_range=tv,format=yuv420p[v]" -map [v] -c:v libx264 -preset superfast -crf 23 -profile:v high -bf 0 -g 120 -colorspace bt709 -color_primaries bt709 -color_trc bt709 -color_range tv -f mp4 -movflags +frag_keyframe+delay_moov+default_base_moof -flush_packets 1 D:\a\_temp\test-out\win_selfcheck\work\check_10_monitor_60fps.recording.mp4
+05:50:29.706 [音声] ffmpeg stats and -progress period set to 0.5.
+05:50:29.707 [音声] Input #0, f32le, from '\\.\pipe\screenrec_892_332ca4e0e9e74bee9c3ace22855dd10e_0':
+05:50:29.707 [音声]   Duration: N/A, bitrate: 3072 kb/s
+05:50:29.707 [映像 GfxCapture / libx264 v0] ffmpeg stats and -progress period set to 0.5.
+05:50:29.707 [音声]   Stream #0:0: Audio: pcm_f32le, 48000 Hz, stereo, flt, 3072 kb/s
+05:50:29.708 [音声] Stream mapping:
+05:50:29.708 [音声]   Stream #0:0 (pcm_f32le) -> aresample:default
+05:50:29.708 [音声]   aformat:default -> Stream #0:0 (aac)
+05:50:29.709 [音声] Press [q] to stop, [?] for help
+05:50:29.719 [映像 GfxCapture / libx264 v0] Device creation failed: -1313558101.
+05:50:29.719 [映像 GfxCapture / libx264 v0] Failed to set value 'd3d11va=cap' for option 'init_hw_device': Unknown error occurred
+05:50:29.719 [映像 GfxCapture / libx264 v0] Error parsing global options: Unknown error occurred
+==== 2026-12-19 05:50:29 音声 ====
+ffmpeg.exe -hide_banner -y -nostats -loglevel info -progress pipe:1 -stats_period 0.5 -probesize 32 -analyzeduration 0 -f f32le -ar 48000 -ch_layout stereo -i \\.\pipe\screenrec_892_2a56b91bb6ee41cf9684e39c3b2865a0_0 -filter_complex [0:a]aresample=48000,aformat=sample_fmts=fltp:channel_layouts=stereo[a] -map [a] -c:a aac -b:a 160k -ar 48000 -ac 2 -f mp4 -movflags +delay_moov+default_base_moof -frag_duration 1000000 -flush_packets 1 D:\a\_temp\test-out\win_selfcheck\work\check_10_monitor_60fps.recording.m4a
+==== 2026-12-19 05:50:29 映像 GdiGrab / libx264 v0 ====
+ffmpeg.exe -hide_banner -y -nostats -loglevel info -progress pipe:1 -stats_period 0.5 -copyts -f gdigrab -framerate 60 -draw_mouse 1 -offset_x 0 -offset_y 0 -video_size 1024x768 -i desktop -filter_complex "[0:v]setpts='(T-1797659429.735333)/TB',fps=60:start_time=0,crop=w='trunc(iw/2)*2':h='trunc(ih/2)*2':x=0:y=0,scale=out_color_matrix=bt709:out_range=tv,format=yuv420p[v]" -map [v] -c:v libx264 -preset superfast -crf 23 -profile:v high -bf 0 -g 120 -colorspace bt709 -color_primaries bt709 -color_trc bt709 -color_range tv -f mp4 -movflags +frag_keyframe+delay_moov+default_base_moof -flush_packets 1 D:\a\_temp\test-out\win_selfcheck\work\check_10_monitor_60fps.recording.mp4
+05:50:29.777 [音声] ffmpeg stats and -progress period set to 0.5.
+05:50:29.777 [映像 GdiGrab / libx264 v0] ffmpeg stats and -progress period set to 0.5.
+05:50:29.777 [音声] Input #0, f32le, from '\\.\pipe\screenrec_892_2a56b91bb6ee41cf9684e39c3b2865a0_0':
+05:50:29.777 [音声]   Duration: N/A, bitrate: 3072 kb/s
+05:50:29.777 [音声]   Stream #0:0: Audio: pcm_f32le, 48000 Hz, stereo, flt, 3072 kb/s
+05:50:29.778 [音声] Stream mapping:
+05:50:29.778 [音声]   Stream #0:0 (pcm_f32le) -> aresample:default
+05:50:29.778 [音声]   aformat:default -> Stream #0:0 (aac)
+05:50:29.779 [映像 GdiGrab / libx264 v0] [in#0 @ 000001f8da1381c0] Capturing whole desktop as 1024x768x32 at (0,0)
+05:50:29.779 [音声] Press [q] to stop, [?] for help
+05:50:29.864 [映像 GdiGrab / libx264 v0] [in#0/gdigrab @ 000001f8da1381c0] Stream #0: not enough frames to estimate rate; consider increasing probesize
+05:50:29.865 [映像 GdiGrab / libx264 v0] Input #0, gdigrab, from 'desktop':
+05:50:29.865 [映像 GdiGrab / libx264 v0]   Duration: N/A, start: 1797659429.795949, bitrate: 1509975 kb/s
+05:50:29.865 [映像 GdiGrab / libx264 v0]   Stream #0:0: Video: bmp, bgra, 1024x768, 1509975 kb/s, 60 fps, 1000k tbr, 1000k tbn, start 1797659429.795949
+05:50:29.867 [映像 GdiGrab / libx264 v0] Stream mapping:
+05:50:29.867 [映像 GdiGrab / libx264 v0]   Stream #0:0 (bmp) -> setpts:default
+05:50:29.867 [映像 GdiGrab / libx264 v0]   format:default -> Stream #0:0 (libx264)
+05:50:29.867 [映像 GdiGrab / libx264 v0] Press [q] to stop, [?] for help
+05:50:29.880 [映像 GdiGrab / libx264 v0] [libx264 @ 000001f8dbf0cb80] using cpu capabilities: MMX2 SSE2Fast SSSE3 SSE4.2 AVX FMA3 BMI2 AVX2 AVX512
+05:50:29.883 [映像 GdiGrab / libx264 v0] [libx264 @ 000001f8dbf0cb80] profile High, level 3.2, 4:2:0, 8-bit
+05:50:29.883 [映像 GdiGrab / libx264 v0] [libx264 @ 000001f8dbf0cb80] 264 - core 165 - H.264/MPEG-4 AVC codec - Copyleft 2003-2025 - http://www.videolan.org/x264.html - options: cabac=1 ref=1 deblock=1:0:0 analyse=0x3:0x3 me=dia subme=1 psy=1 psy_rd=1.00:0.00 mixed_ref=0 me_range=16 chroma_me=1 trellis=0 8x8dct=1 cqm=0 deadzone=21,11 fast_pskip=1 chroma_qp_offset=0 threads=6 lookahead_threads=1 sliced_threads=0 nr=0 decimate=1 interlaced=0 bluray_compat=0 constrained_intra=0 bframes=0 weightp=1 keyint=120 keyint_min=12 scenecut=40 intra_refresh=0 rc=crf mbtree=0 crf=23.0 qcomp=0.60 qpmin=0 qpmax=69 qpstep=4 ip_ratio=1.40 aq=1:1.00
+05:50:29.883 [映像 GdiGrab / libx264 v0] Output #0, mp4, to 'D:\a\_temp\test-out\win_selfcheck\work\check_10_monitor_60fps.recording.mp4':
+05:50:29.883 [映像 GdiGrab / libx264 v0]   Metadata:
+05:50:29.883 [映像 GdiGrab / libx264 v0]     encoder         : Lavf63.16.100
+05:50:29.883 [映像 GdiGrab / libx264 v0]   Stream #0:0: Video: h264 (avc1 / 0x31637661), yuv420p(tv, bt709/unknown/unknown, progressive), 1024x768, q=2-31, 60 fps, 15360 tbn
+05:50:29.883 [映像 GdiGrab / libx264 v0]     Metadata:
+05:50:29.883 [映像 GdiGrab / libx264 v0]       encoder         : Lavc63.24.100 libx264
+05:50:29.883 [映像 GdiGrab / libx264 v0]     Side data:
+05:50:29.883 [映像 GdiGrab / libx264 v0]       CPB properties: bitrate max/min/avg: 0/0/0 buffer size: 0 vbv_delay: N/A
+05:50:29.985 [音声] Output #0, mp4, to 'D:\a\_temp\test-out\win_selfcheck\work\check_10_monitor_60fps.recording.m4a':
+05:50:29.985 [音声]   Metadata:
+05:50:29.985 [音声]     encoder         : Lavf63.16.100
+05:50:29.985 [音声]   Stream #0:0: Audio: aac (LC) (mp4a / 0x6134706D), 48000 Hz, stereo, fltp, 160 kb/s
+05:50:29.985 [音声]     Metadata:
+05:50:29.985 [音声]       encoder         : Lavc63.24.100 aac
+05:50:34.423 [映像 GdiGrab / libx264 v0] 
+05:50:34.423 [映像 GdiGrab / libx264 v0] 
+05:50:34.423 [映像 GdiGrab / libx264 v0] [q] command received. Exiting.
+05:50:34.423 [映像 GdiGrab / libx264 v0] 
+05:50:34.440 [映像 GdiGrab / libx264 v0] [out#0/mp4 @ 000001f8dbf0a4c0] video:465KiB audio:0KiB subtitle:0KiB other streams:0KiB global headers:0KiB muxing overhead: 0.497113%
+05:50:34.440 [映像 GdiGrab / libx264 v0] frame=  281 fps= 61 q=-1.0 Lsize=     467KiB time=00:00:04.18 bitrate= 914.7kbits/s speed=0.915x elapsed=0:00:04.57    
+05:50:34.441 [映像 GdiGrab / libx264 v0] [libx264 @ 000001f8dbf0cb80] frame I:3     Avg QP:14.63  size:140902
+05:50:34.441 [映像 GdiGrab / libx264 v0] [libx264 @ 000001f8dbf0cb80] frame P:278   Avg QP:15.34  size:   189
+05:50:34.441 [映像 GdiGrab / libx264 v0] [libx264 @ 000001f8dbf0cb80] mb I  I16..4: 39.9%  5.3% 54.9%
+05:50:34.441 [映像 GdiGrab / libx264 v0] [libx264 @ 000001f8dbf0cb80] mb P  I16..4:  0.8%  0.0%  0.1%  P16..4:  0.6%  0.0%  0.0%  0.0%  0.0%    skip:98.5%
+05:50:34.441 [映像 GdiGrab / libx264 v0] [libx264 @ 000001f8dbf0cb80] 8x8 transform intra:3.2% inter:3.4%
+05:50:34.441 [映像 GdiGrab / libx264 v0] [libx264 @ 000001f8dbf0cb80] coded y,uvDC,uvAC intra: 30.6% 9.5% 8.2% inter: 0.1% 0.2% 0.0%
+05:50:34.441 [映像 GdiGrab / libx264 v0] [libx264 @ 000001f8dbf0cb80] i16 v,h,dc,p: 85% 13%  1%  1%
+05:50:34.441 [映像 GdiGrab / libx264 v0] [libx264 @ 000001f8dbf0cb80] i8 v,h,dc,ddl,ddr,vr,hd,vl,hu:  8% 25% 18%  7%  7%  3% 10%  3% 19%
+05:50:34.441 [映像 GdiGrab / libx264 v0] [libx264 @ 000001f8dbf0cb80] i4 v,h,dc,ddl,ddr,vr,hd,vl,hu: 35% 32%  7%  4%  4%  4%  4%  3%  6%
+05:50:34.441 [映像 GdiGrab / libx264 v0] [libx264 @ 000001f8dbf0cb80] i8c dc,h,v,p: 83% 12%  3%  2%
+05:50:34.441 [映像 GdiGrab / libx264 v0] [libx264 @ 000001f8dbf0cb80] Weighted P-Frames: Y:0.0% UV:0.0%
+05:50:34.441 [映像 GdiGrab / libx264 v0] [libx264 @ 000001f8dbf0cb80] kb/s:811.99
+05:50:34.491 [音声] [out#0/mp4 @ 000001172364b780] video:0KiB audio:74KiB subtitle:0KiB other streams:0KiB global headers:0KiB muxing overhead: 3.084355%
+05:50:34.491 [音声] size=      76KiB time=00:00:04.64 bitrate= 133.8kbits/s speed=0.985x elapsed=0:00:04.71    
+05:50:34.491 [音声] [aac @ 000001172364d880] Qavg: 50.518  Tr: 0.5%  TNS(L): 34.9%  TNS(S): 0.0%  M/S: 60.7%  I/S: 39.3%  PNS: 0.0%

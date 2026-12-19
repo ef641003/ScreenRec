@@ -1,0 +1,8 @@
+==== 2026-12-19 05:50:19 映像 DdaGrab / libx264 v0 ====
+ffmpeg.exe -hide_banner -y -nostats -loglevel info -progress pipe:1 -stats_period 0.5 -init_hw_device d3d11va=cap:0 -filter_hw_device cap -filter_complex "ddagrab=output_idx=0:framerate=30:draw_mouse=1:video_size=640x360:offset_x=192:offset_y=204,setpts='(T+st(1,if(eq(N,0),time(0)-1797659419.230399-T,if(lt(T-STARTT,2),min(ld(1),time(0)-1797659419.230399-T),ld(1)))))/TB',hwdownload,format=bgra,fps=30:start_time=0,crop=w='trunc(iw/2)*2':h='trunc(ih/2)*2':x=0:y=0,scale=out_color_matrix=bt709:out_range=tv,format=yuv420p[v]" -map [v] -c:v libx264 -preset veryfast -crf 23 -profile:v high -bf 0 -g 60 -colorspace bt709 -color_primaries bt709 -color_trc bt709 -color_range tv -f mp4 -movflags +frag_keyframe+delay_moov+default_base_moof -flush_packets 1 D:\a\_temp\test-out\win_selfcheck\work\check_04_region_ddagrab.recording.mp4
+05:50:19.270 [映像 DdaGrab / libx264 v0] ffmpeg stats and -progress period set to 0.5.
+05:50:19.277 [映像 DdaGrab / libx264 v0] [D3D11VA @ 00000273ac4fc1c0] Using device 1414:008c (Microsoft Basic Render Driver).
+05:50:19.280 [映像 DdaGrab / libx264 v0] [D3D11VA @ 00000273ac4fc1c0] Failed to create Direct3D device (887a0004)
+05:50:19.280 [映像 DdaGrab / libx264 v0] Device creation failed: -1313558101.
+05:50:19.280 [映像 DdaGrab / libx264 v0] Failed to set value 'd3d11va=cap:0' for option 'init_hw_device': Unknown error occurred
+05:50:19.280 [映像 DdaGrab / libx264 v0] Error parsing global options: Unknown error occurred

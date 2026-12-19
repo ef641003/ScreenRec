@@ -1,0 +1,65 @@
+﻿ScreenRec 動作チェック  2026-12-19 05:51:24
+結果: 成功 6 / 失敗 8 / 対象外 1（所要 00:32）
+
+[項目]
+OK  エンコーダーの確認
+      x264（CPU）
+NG  画面全体（ddagrab）
+      録画を開始できませんでした
+      DdaGrab + libx264: FFmpeg（映像）が終了しました（コード -1313558101）。Device creation failed: -1313558101. / Failed to set value 'd3d11va=cap:0' for option 'init_hw_device': Unknown error occurred / Error parsing global options: Unknown error occurred
+NG  画面全体（gfxcapture）
+      録画を開始できませんでした
+      GfxCapture + libx264: FFmpeg（映像）が終了しました（コード -1313558101）。Device creation failed: -1313558101. / Failed to set value 'd3d11va=cap' for option 'init_hw_device': Unknown error occurred / Error parsing global options: Unknown error occurred
+OK  画面全体（gdigrab）
+      1024x768 30fps 4.73秒 415 KB / gdigrab + libx264
+      コマ: 書き出し 109 / 複製 0 / 欠落 0
+      画面の明るさ: 平均 85.7 / ばらつき 79.6
+      PC の音: 指定なし
+NG  範囲指定 640x360（ddagrab）
+      録画を開始できませんでした
+      DdaGrab + libx264: FFmpeg（映像）が終了しました（コード -1313558101）。Device creation failed: -1313558101. / Failed to set value 'd3d11va=cap:0' for option 'init_hw_device': Unknown error occurred / Error parsing global options: Unknown error occurred
+NG  範囲指定 640x360（gfxcapture）
+      録画を開始できませんでした
+      GfxCapture + libx264: FFmpeg（映像）が終了しました（コード -1313558101）。Device creation failed: -1313558101. / Failed to set value 'd3d11va=cap' for option 'init_hw_device': Unknown error occurred / Error parsing global options: Unknown error occurred
+OK  範囲指定 640x360（gdigrab）
+      640x360 30fps 4.80秒 118 KB / gdigrab + libx264
+      コマ: 書き出し 111 / 複製 0 / 欠落 0
+      画面の明るさ: 平均 140.5 / ばらつき 96.4
+NG  ウィンドウ（gfxcapture）
+      録画を開始できませんでした
+      GfxCapture + libx264: FFmpeg（映像）が終了しました（コード -1313558101）。Device creation failed: -1313558101. / Failed to set value 'd3d11va=cap' for option 'init_hw_device': Unknown error occurred / Error parsing global options: Unknown error occurred
+NG  ウィンドウ（ddagrab）
+      録画を開始できませんでした
+      DdaGrab + libx264: FFmpeg（映像）が終了しました（コード -1313558101）。Device creation failed: -1313558101. / Failed to set value 'd3d11va=cap:0' for option 'init_hw_device': Unknown error occurred / Error parsing global options: Unknown error occurred
+OK  ウィンドウ（gdigrab）
+      546x212 30fps 5.00秒 19 KB / gdigrab + libx264
+      コマ: 書き出し 116 / 複製 0 / 欠落 0
+      画面の明るさ: 平均 237.4 / ばらつき 15.0
+OK  画面全体 60fps
+      1024x768 60fps 4.63秒 542 KB / gdigrab + libx264
+      コマ: 書き出し 241 / 複製 0 / 欠落 0
+      画面の明るさ: 平均 85.7 / ばらつき 79.6
+      PC の音: 指定なし
+      注意: 第一候補では開始できなかったため、別の方法で録画しました: DdaGrab + libx264: FFmpeg（映像）が終了しました（コード -1313558101）。Device creation failed: -1313558101. / Failed to set value 'd3d11va=cap:0' for option 'init_hw_device': Unknown error occurred / Error parsing global options: Unknown error occurred / GfxCapture + libx264: FFmpeg（映像）が終了しました（コード -1313558101）。Device creation failed: -1313558101. / Failed to set value 'd3d11va=cap' for option 'init_hw_device': Unknown error occurred / Error parsing global options: Unknown error occurred
+--  マイク
+      マイクが指定されていないため対象外
+NG  音ズレの測定（ddagrab）
+      録画を開始できませんでした
+      DdaGrab + libx264: FFmpeg（映像）が終了しました（コード -1313558101）。Device creation failed: -1313558101. / Failed to set value 'd3d11va=cap:0' for option 'init_hw_device': Unknown error occurred / Error parsing global options: Unknown error occurred
+NG  音ズレの測定（gfxcapture）
+      録画を開始できませんでした
+      GfxCapture + libx264: FFmpeg（映像）が終了しました（コード -1313558101）。Device creation failed: -1313558101. / Failed to set value 'd3d11va=cap' for option 'init_hw_device': Unknown error occurred / Error parsing global options: Unknown error occurred
+OK  音ズレの測定（gdigrab）
+      映像の遅れ 中央値 -12.4 ms（最小 -14.1 / 最大 4.3、9 回）
+      gdigrab + libx264 / 60fps / 点滅 9 回・音 9 回
+
+[環境]
+アプリ: ScreenRec 0.1.0-build.4
+OS: Microsoft Windows 10.0.26100 (X64)
+FFmpeg: D:\a\_temp\ffmpeg\ffmpeg.exe
+  ffmpeg version n9.1-55-g7b14643730-20261218 Copyright (c) 2000-2026 the FFmpeg developers | ddagrab=True gfxcapture=True(dup=False) gdigrab=True x11grab=False encoders=235
+使えるエンコーダー: libx264(v0)
+画面 1: \\.\DISPLAY1 1024x768+0+0 adapter=0 output=0 dpi=96 [メイン] Microsoft Basic Render Driver
+ウィンドウ: 0x50196 "ScreenRec 動作チェック" (ScreenRec) 546x213+239+250
+PC の音の機器: なし
+チェック用の録画: D:\a\ScreenRec\ScreenRec\dist\ScreenRec\data\selfcheck

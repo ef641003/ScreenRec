@@ -1,0 +1,101 @@
+ffmpeg version n9.1-55-g7b14643730-20261218 Copyright (c) 2000-2026 the FFmpeg developers
+built with gcc 16.2.0 (crosstool-NG 1.29.0.36_fbb6372)
+configuration: --prefix=/ffbuild/prefix --pkg-config-flags=--static --pkg-config=pkg-config --cross-prefix=x86_64-w64-mingw32- --arch=x86_64 --target-os=mingw32 --enable-gpl --enable-version3 --disable-debug --enable-shared --disable-static --disable-w32threads --enable-pthreads --enable-iconv --enable-zlib --enable-libxml2 --enable-libvmaf --disable-libxcb --disable-xlib --enable-fontconfig --enable-libharfbuzz --enable-libfreetype --enable-libfribidi --enable-lcms2 --enable-vulkan --enable-libdav1d --enable-libvorbis --enable-librav1e --enable-librsvg --disable-libpulse --enable-gmp --enable-lzma --enable-liblcevc-dec --enable-opencl --enable-amf --enable-libaom --enable-avisynth --enable-chromaprint --enable-libdavs2 --enable-libdvdread --enable-libdvdnav --disable-libfdk-aac --enable-ffnvcodec --enable-cuda-llvm --enable-frei0r --enable-libgme --enable-libkvazaar --enable-libaribb24 --enable-libaribcaption --enable-libass --enable-libbluray --enable-libcurl --enable-libjxl --enable-libmp3lame --enable-libopus --enable-libplacebo --enable-librist --enable-libssh --enable-libtheora --enable-libvpx --enable-libwebp --enable-libzmq --enable-lv2 --enable-libvpl --enable-openal --enable-liboapv --enable-libopencore-amrnb --enable-libopencore-amrwb --enable-libopenh264 --enable-libopenjpeg --enable-libopenmpt --enable-librubberband --enable-schannel --enable-sdl2 --enable-libsnappy --enable-libsoxr --enable-libsrt --enable-libsvtav1 --enable-libtwolame --enable-libuavs3d --disable-libdrm --enable-vaapi --enable-vapoursynth --enable-libvidstab --enable-libvvenc --disable-whisper --enable-libx264 --enable-libx265 --enable-libxavs2 --enable-libxvid --enable-libzimg --disable-libzvbi --extra-cflags=-DLIBTWOLAME_STATIC --extra-cxxflags= --extra-libs=-lgomp --extra-ldflags=-pthread --extra-ldexeflags= --cc=x86_64-w64-mingw32-gcc --cxx=x86_64-w64-mingw32-g++ --ar=x86_64-w64-mingw32-gcc-ar --ranlib=x86_64-w64-mingw32-gcc-ranlib --nm=x86_64-w64-mingw32-gcc-nm --extra-version=20261218
+libavutil      61. 19.100 / 61. 19.100
+libavcodec     63. 24.100 / 63. 24.100
+libavformat    63. 16.100 / 63. 16.100
+libavdevice    63.  5.100 / 63.  5.100
+libavfilter    12.  8.100 / 12.  8.100
+libswscale     10.  5.100 / 10.  5.100
+libswresample   7.  6.100 /  7.  6.100
+
+Exiting with exit code 0
+---- filters
+ .. hwdownload        V->V       Download a hardware frame to a normal frame
+ .. ddagrab           |->V       Grab Windows Desktop images using Desktop Duplication API
+ .. gfxcapture        |->V       Capture graphics/screen content as a video source
+---- gfxcapture
+Filter gfxcapture
+  Capture graphics/screen content as a video source
+    Inputs:
+        none (source filter)
+    Outputs:
+       #0: default (video)
+gfxcapture AVOptions:
+   window_title      <string>     ..FV....... ECMAScript regular expression to match against the window title. Supports PCRE style (?i) prefix for case-insensitivity.
+   window_class      <string>     ..FV....... as window_title, but against the window class
+   window_exe        <string>     ..FV....... as window_title, but against the windows executable name
+   monitor_idx       <int>        ..FV....... index of the monitor to capture (from -2 to INT_MAX) (default -2)
+     window          -1           ..FV....... derive from selected window
+   capture_cursor    <boolean>    ..FV....... capture mouse cursor (default true)
+   capture_border    <boolean>    ..FV....... capture full window border (default false)
+   display_border    <boolean>    ..FV....... display yellow border around captured window (default false)
+   max_framerate     <video_rate> ..FV....... set maximum capture frame rate (default "60")
+   hwnd              <uint64>     ..FV....... pre-existing HWND handle (from 0 to 1.84467e+19) (default 0)
+   hmonitor          <uint64>     ..FV....... pre-existing HMONITOR handle (from 0 to 1.84467e+19) (default 0)
+   width             <int>        ..FV....... force width of the output frames, negative values round down the width to the nearest multiple of that number (from INT_MIN to INT_MAX) (default 0)
+   height            <int>        ..FV....... force height of the output frames, negative values round down the height to the nearest multiple of that number (from INT_MIN to INT_MAX) (default 0)
+   crop_left         <int>        ..FV....... number of pixels to crop from the left of the captured area (from 0 to INT_MAX) (default 0)
+   crop_top          <int>        ..FV....... number of pixels to crop from the top of the captured area (from 0 to INT_MAX) (default 0)
+   crop_right        <int>        ..FV....... number of pixels to crop from the right of the captured area (from 0 to INT_MAX) (default 0)
+   crop_bottom       <int>        ..FV....... number of pixels to crop from the bottom of the captured area (from 0 to INT_MAX) (default 0)
+   premultiplied     <boolean>    ..FV....... return premultiplied alpha frames (default false)
+   resize_mode       <int>        ..FV....... capture source resize behavior (from 0 to 2) (default crop)
+     crop            0            ..FV....... crop or add black bars into frame
+     scale           1            ..FV....... scale source to fit initial size
+     scale_aspect    2            ..FV....... scale source to fit initial size while preserving aspect ratio
+   scale_mode        <int>        ..FV....... scaling algorithm (from 0 to 2) (default bilinear)
+     point           0            ..FV....... use point scaling
+     bilinear        1            ..FV....... use bilinear scaling
+     bicubic         2            ..FV....... use bicubic scaling
+   output_fmt        <int>        ..FV....... desired output format (from 0 to INT_MAX) (default 8bit)
+     8bit            28           ..FV....... output default 8 Bit format
+     bgra            28           ..FV....... output 8 Bit BGRA
+     10bit           195          ..FV....... output default 10 Bit format
+     x2bgr10         195          ..FV....... output 10 Bit X2BGR10
+     16bit           207          ..FV....... output default 16 Bit format
+     rgbaf16         207          ..FV....... output 16 Bit RGBAF16
+
+
+Exiting with exit code 0
+---- ddagrab
+Filter ddagrab
+  Grab Windows Desktop images using Desktop Duplication API
+    Inputs:
+        none (source filter)
+    Outputs:
+       #0: default (video)
+ddagrab AVOptions:
+   output_idx        <int>        ..FV....... dda output index to capture (from 0 to INT_MAX) (default 0)
+   draw_mouse        <boolean>    ..FV....... draw the mouse pointer (default true)
+   framerate         <video_rate> ..FV....... set video frame rate (default "30")
+   video_size        <image_size> ..FV....... set video frame size
+   offset_x          <int>        ..FV....... capture area x offset (from INT_MIN to INT_MAX) (default 0)
+   offset_y          <int>        ..FV....... capture area y offset (from INT_MIN to INT_MAX) (default 0)
+   output_fmt        <int>        ..FV....... desired output format (from 0 to INT_MAX) (default 8bit)
+     auto            0            ..FV....... let dda pick its preferred format
+     8bit            87           ..FV....... only output default 8 Bit format
+     bgra            87           ..FV....... only output 8 Bit BGRA
+     10bit           24           ..FV....... only output default 10 Bit format
+     x2bgr10         24           ..FV....... only output 10 Bit X2BGR10
+     16bit           10           ..FV....... only output default 16 Bit format
+     rgbaf16         10           ..FV....... only output 16 Bit RGBAF16
+   allow_fallback    <boolean>    ..FV....... don't error on fallback to default 8 Bit format (default false)
+   force_fmt         <boolean>    ..FV....... exclude BGRA from format list (experimental, discouraged by Microsoft) (default false)
+   dup_frames        <boolean>    ..FV....... duplicate frames to maintain framerate (default true)
+
+
+Exiting with exit code 0
+---- encoders
+ V....D libx264              libx264 H.264 / AVC / MPEG-4 AVC / MPEG-4 part 10 (codec h264)
+ V....D libx264rgb           libx264 H.264 / AVC / MPEG-4 AVC / MPEG-4 part 10 RGB (codec h264)
+ V....D libopenh264          OpenH264 H.264 / AVC / MPEG-4 AVC / MPEG-4 part 10 (codec h264)
+ V....D h264_amf             AMD AMF H.264 Encoder (codec h264)
+ V....D h264_d3d12va         D3D12VA h264 encoder (codec h264)
+ V....D h264_mf              H264 via MediaFoundation (codec h264)
+ V....D h264_nvenc           NVIDIA NVENC H.264 encoder (codec h264)
+ V..... h264_qsv             H.264 / AVC / MPEG-4 AVC / MPEG-4 part 10 (Intel Quick Sync Video acceleration) (codec h264)
+ V....D h264_vaapi           H.264/AVC (VAAPI) (codec h264)
+ V....D h264_vulkan          H.264/AVC (Vulkan) (codec h264)
+ A....D aac                  AAC (Advanced Audio Coding)
+ A....D aac_mf               AAC via MediaFoundation (codec aac)

@@ -1,0 +1,16 @@
+==== 2026-12-19 05:50:58 音声 ====
+ffmpeg.exe -hide_banner -y -nostats -loglevel info -progress pipe:1 -stats_period 0.5 -probesize 32 -analyzeduration 0 -f f32le -ar 48000 -ch_layout stereo -i \\.\pipe\screenrec_892_42939cfd4a45414cb33d87467f24af85_0 -filter_complex [0:a]aresample=48000,aformat=sample_fmts=fltp:channel_layouts=stereo[a] -map [a] -c:a aac -b:a 160k -ar 48000 -ac 2 -f mp4 -movflags +delay_moov+default_base_moof -frag_duration 1000000 -flush_packets 1 D:\a\_temp\test-out\win_sync\gfxcapture_60\rec_20261219_055058.recording.m4a
+==== 2026-12-19 05:50:58 映像 GfxCapture / libx264 v0 ====
+ffmpeg.exe -hide_banner -y -nostats -loglevel info -progress pipe:1 -stats_period 0.5 -init_hw_device d3d11va=cap -filter_hw_device cap -filter_complex "gfxcapture=hmonitor=65537:max_framerate=60:capture_cursor=1:width=-2:height=-2:crop_left=40:crop_top=40:crop_right=504:crop_bottom=368,setpts='(T+st(1,if(eq(N,0),time(0)-1797659458.534519-T,if(lt(T-STARTT,2),min(ld(1),time(0)-1797659458.534519-T),ld(1)))))/TB',hwdownload,format=bgra,fps=60:start_time=0,crop=w='trunc(iw/2)*2':h='trunc(ih/2)*2':x=0:y=0,scale=out_color_matrix=bt709:out_range=tv,format=yuv420p[v]" -map [v] -c:v libx264 -preset superfast -crf 23 -profile:v high -bf 0 -g 120 -colorspace bt709 -color_primaries bt709 -color_trc bt709 -color_range tv -f mp4 -movflags +frag_keyframe+delay_moov+default_base_moof -flush_packets 1 D:\a\_temp\test-out\win_sync\gfxcapture_60\rec_20261219_055058.recording.mp4
+05:50:58.582 [映像 GfxCapture / libx264 v0] ffmpeg stats and -progress period set to 0.5.
+05:50:58.582 [音声] ffmpeg stats and -progress period set to 0.5.
+05:50:58.583 [音声] Input #0, f32le, from '\\.\pipe\screenrec_892_42939cfd4a45414cb33d87467f24af85_0':
+05:50:58.583 [音声]   Duration: N/A, bitrate: 3072 kb/s
+05:50:58.583 [音声]   Stream #0:0: Audio: pcm_f32le, 48000 Hz, stereo, flt, 3072 kb/s
+05:50:58.584 [音声] Stream mapping:
+05:50:58.584 [音声]   Stream #0:0 (pcm_f32le) -> aresample:default
+05:50:58.584 [音声]   aformat:default -> Stream #0:0 (aac)
+05:50:58.585 [音声] Press [q] to stop, [?] for help
+05:50:58.595 [映像 GfxCapture / libx264 v0] Device creation failed: -1313558101.
+05:50:58.595 [映像 GfxCapture / libx264 v0] Failed to set value 'd3d11va=cap' for option 'init_hw_device': Unknown error occurred
+05:50:58.595 [映像 GfxCapture / libx264 v0] Error parsing global options: Unknown error occurred

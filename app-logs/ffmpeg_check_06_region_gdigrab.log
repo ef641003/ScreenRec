@@ -1,0 +1,40 @@
+==== 2026-12-19 05:51:30 映像 GdiGrab / libx264 v0 ====
+ffmpeg.exe -hide_banner -y -nostats -loglevel info -progress pipe:1 -stats_period 0.5 -copyts -f gdigrab -framerate 30 -draw_mouse 1 -offset_x 192 -offset_y 204 -video_size 640x360 -i desktop -filter_complex "[0:v]setpts='(T-1797659490.641004)/TB',fps=30:start_time=0,crop=w='trunc(iw/2)*2':h='trunc(ih/2)*2':x=0:y=0,scale=out_color_matrix=bt709:out_range=tv,format=yuv420p[v]" -map [v] -c:v libx264 -preset veryfast -crf 23 -profile:v high -bf 0 -g 60 -colorspace bt709 -color_primaries bt709 -color_trc bt709 -color_range tv -f mp4 -movflags +frag_keyframe+delay_moov+default_base_moof -flush_packets 1 D:\a\ScreenRec\ScreenRec\dist\ScreenRec\data\selfcheck\check_06_region_gdigrab.recording.mp4
+05:51:30.687 [映像 GdiGrab / libx264 v0] ffmpeg stats and -progress period set to 0.5.
+05:51:30.688 [映像 GdiGrab / libx264 v0] [in#0 @ 00000288e1737400] Capturing whole desktop as 640x360x32 at (192,204)
+05:51:30.915 [映像 GdiGrab / libx264 v0] Input #0, gdigrab, from 'desktop':
+05:51:30.916 [映像 GdiGrab / libx264 v0]   Duration: N/A, start: 1797659490.722249, bitrate: 221196 kb/s
+05:51:30.916 [映像 GdiGrab / libx264 v0]   Stream #0:0: Video: bmp, bgra, 640x360, 221196 kb/s, 30 fps, 30 tbr, 1000k tbn, start 1797659490.722249
+05:51:30.917 [映像 GdiGrab / libx264 v0] Stream mapping:
+05:51:30.917 [映像 GdiGrab / libx264 v0]   Stream #0:0 (bmp) -> setpts:default
+05:51:30.917 [映像 GdiGrab / libx264 v0]   format:default -> Stream #0:0 (libx264)
+05:51:30.917 [映像 GdiGrab / libx264 v0] Press [q] to stop, [?] for help
+05:51:30.925 [映像 GdiGrab / libx264 v0] [libx264 @ 00000288e41a2180] using cpu capabilities: MMX2 SSE2Fast SSSE3 SSE4.2 AVX FMA3 BMI2 AVX2 AVX512
+05:51:30.928 [映像 GdiGrab / libx264 v0] [libx264 @ 00000288e41a2180] profile High, level 3.0, 4:2:0, 8-bit
+05:51:30.928 [映像 GdiGrab / libx264 v0] [libx264 @ 00000288e41a2180] 264 - core 165 - H.264/MPEG-4 AVC codec - Copyleft 2003-2025 - http://www.videolan.org/x264.html - options: cabac=1 ref=1 deblock=1:0:0 analyse=0x3:0x113 me=hex subme=2 psy=1 psy_rd=1.00:0.00 mixed_ref=0 me_range=16 chroma_me=1 trellis=0 8x8dct=1 cqm=0 deadzone=21,11 fast_pskip=1 chroma_qp_offset=0 threads=6 lookahead_threads=2 sliced_threads=0 nr=0 decimate=1 interlaced=0 bluray_compat=0 constrained_intra=0 bframes=0 weightp=1 keyint=60 keyint_min=6 scenecut=40 intra_refresh=0 rc_lookahead=10 rc=crf mbtree=1 crf=23.0 qcomp=0.60 qpmin=0 qpmax=69 qpstep=4 ip_ratio=1.40 aq=1:1.00
+05:51:30.928 [映像 GdiGrab / libx264 v0] Output #0, mp4, to 'D:\a\ScreenRec\ScreenRec\dist\ScreenRec\data\selfcheck\check_06_region_gdigrab.recording.mp4':
+05:51:30.928 [映像 GdiGrab / libx264 v0]   Metadata:
+05:51:30.928 [映像 GdiGrab / libx264 v0]     encoder         : Lavf63.16.100
+05:51:30.928 [映像 GdiGrab / libx264 v0]   Stream #0:0: Video: h264 (avc1 / 0x31637661), yuv420p(tv, bt709/unknown/unknown, progressive), 640x360, q=2-31, 30 fps, 15360 tbn
+05:51:30.928 [映像 GdiGrab / libx264 v0]     Metadata:
+05:51:30.928 [映像 GdiGrab / libx264 v0]       encoder         : Lavc63.24.100 libx264
+05:51:30.928 [映像 GdiGrab / libx264 v0]     Side data:
+05:51:30.928 [映像 GdiGrab / libx264 v0]       CPB properties: bitrate max/min/avg: 0/0/0 buffer size: 0 vbv_delay: N/A
+05:51:35.445 [映像 GdiGrab / libx264 v0] 
+05:51:35.445 [映像 GdiGrab / libx264 v0] 
+05:51:35.445 [映像 GdiGrab / libx264 v0] [q] command received. Exiting.
+05:51:35.445 [映像 GdiGrab / libx264 v0] 
+05:51:35.454 [映像 GdiGrab / libx264 v0] [out#0/mp4 @ 00000288e35cd280] video:116KiB audio:0KiB subtitle:0KiB other streams:0KiB global headers:0KiB muxing overhead: 1.525737%
+05:51:35.454 [映像 GdiGrab / libx264 v0] frame=  144 fps= 32 q=-1.0 Lsize=     118KiB time=00:00:04.63 bitrate= 208.8kbits/s speed=1.02x elapsed=0:00:04.53    
+05:51:35.454 [映像 GdiGrab / libx264 v0] [libx264 @ 00000288e41a2180] frame I:3     Avg QP:19.27  size: 38115
+05:51:35.454 [映像 GdiGrab / libx264 v0] [libx264 @ 00000288e41a2180] frame P:141   Avg QP:27.21  size:    29
+05:51:35.455 [映像 GdiGrab / libx264 v0] [libx264 @ 00000288e41a2180] mb I  I16..4: 42.0%  1.1% 57.0%
+05:51:35.455 [映像 GdiGrab / libx264 v0] [libx264 @ 00000288e41a2180] mb P  I16..4:  0.0%  0.0%  0.0%  P16..4:  0.2%  0.0%  0.0%  0.0%  0.0%    skip:99.8%
+05:51:35.455 [映像 GdiGrab / libx264 v0] [libx264 @ 00000288e41a2180] 8x8 transform intra:1.1% inter:1.6%
+05:51:35.455 [映像 GdiGrab / libx264 v0] [libx264 @ 00000288e41a2180] coded y,uvDC,uvAC intra: 47.6% 5.0% 4.9% inter: 0.1% 0.0% 0.0%
+05:51:35.455 [映像 GdiGrab / libx264 v0] [libx264 @ 00000288e41a2180] i16 v,h,dc,p: 82% 16%  2%  0%
+05:51:35.455 [映像 GdiGrab / libx264 v0] [libx264 @ 00000288e41a2180] i8 v,h,dc,ddl,ddr,vr,hd,vl,hu: 34% 32% 25%  0%  2%  0%  2%  0%  3%
+05:51:35.455 [映像 GdiGrab / libx264 v0] [libx264 @ 00000288e41a2180] i4 v,h,dc,ddl,ddr,vr,hd,vl,hu: 31% 33% 14%  3%  4%  4%  5%  3%  5%
+05:51:35.455 [映像 GdiGrab / libx264 v0] [libx264 @ 00000288e41a2180] i8c dc,h,v,p: 87%  9%  4%  0%
+05:51:35.455 [映像 GdiGrab / libx264 v0] [libx264 @ 00000288e41a2180] Weighted P-Frames: Y:0.0% UV:0.0%
+05:51:35.455 [映像 GdiGrab / libx264 v0] [libx264 @ 00000288e41a2180] kb/s:197.46

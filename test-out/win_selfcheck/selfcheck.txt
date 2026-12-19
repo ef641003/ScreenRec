@@ -1,0 +1,78 @@
+ScreenRec 動作チェック  2026-12-19 05:50:13
+結果: 成功 8 / 失敗 8 / 対象外 0（所要 00:42）
+
+[項目]
+OK  エンコーダーの確認
+      x264（CPU）
+NG  画面全体（ddagrab）
+      録画を開始できませんでした
+      DdaGrab + libx264: FFmpeg（映像）が終了しました（コード -1313558101）。Device creation failed: -1313558101. / Failed to set value 'd3d11va=cap:0' for option 'init_hw_device': Unknown error occurred / Error parsing global options: Unknown error occurred
+NG  画面全体（gfxcapture）
+      録画を開始できませんでした
+      GfxCapture + libx264: FFmpeg（映像）が終了しました（コード -1313558101）。Device creation failed: -1313558101. / Failed to set value 'd3d11va=cap' for option 'init_hw_device': Unknown error occurred / Error parsing global options: Unknown error occurred
+OK  画面全体（gdigrab）
+      1024x768 30fps 4.67秒 458 KB / gdigrab + libx264
+      コマ: 書き出し 107 / 複製 0 / 欠落 0
+      音声: aac 48000Hz 2ch 4.67秒 / PC の音 48000Hz 2ch 最大音量 0.500
+        PC の音: packets=477 reanchors=0 zeroFilled=0 inserted=0 dropped=0 adjusted=0 overflow=0
+      画面の明るさ: 平均 57.8 / ばらつき 52.9
+NG  範囲指定 640x360（ddagrab）
+      録画を開始できませんでした
+      DdaGrab + libx264: FFmpeg（映像）が終了しました（コード -1313558101）。Device creation failed: -1313558101. / Failed to set value 'd3d11va=cap:0' for option 'init_hw_device': Unknown error occurred / Error parsing global options: Unknown error occurred
+NG  範囲指定 640x360（gfxcapture）
+      録画を開始できませんでした
+      GfxCapture + libx264: FFmpeg（映像）が終了しました（コード -1313558101）。Device creation failed: -1313558101. / Failed to set value 'd3d11va=cap' for option 'init_hw_device': Unknown error occurred / Error parsing global options: Unknown error occurred
+OK  範囲指定 640x360（gdigrab）
+      640x360 30fps 4.80秒 157 KB / gdigrab + libx264
+      コマ: 書き出し 112 / 複製 0 / 欠落 0
+      画面の明るさ: 平均 44.7 / ばらつき 15.9
+NG  ウィンドウ（gfxcapture）
+      録画を開始できませんでした
+      GfxCapture + libx264: FFmpeg（映像）が終了しました（コード -1313558101）。Device creation failed: -1313558101. / Failed to set value 'd3d11va=cap' for option 'init_hw_device': Unknown error occurred / Error parsing global options: Unknown error occurred
+NG  ウィンドウ（ddagrab）
+      録画を開始できませんでした
+      DdaGrab + libx264: FFmpeg（映像）が終了しました（コード -1313558101）。Device creation failed: -1313558101. / Failed to set value 'd3d11va=cap:0' for option 'init_hw_device': Unknown error occurred / Error parsing global options: Unknown error occurred
+OK  ウィンドウ（gdigrab）
+      480x360 30fps 4.87秒 5 KB / gdigrab + libx264
+      コマ: 書き出し 113 / 複製 0 / 欠落 0
+      画面の明るさ: 平均 44.1 / ばらつき 0.5
+OK  画面全体 60fps
+      1024x768 60fps 4.68秒 545 KB / gdigrab + libx264
+      コマ: 書き出し 241 / 複製 0 / 欠落 0
+      音声: aac 48000Hz 2ch 4.65秒 / PC の音 48000Hz 2ch 最大音量 0.500
+        PC の音: packets=476 reanchors=0 zeroFilled=0 inserted=0 dropped=0 adjusted=362 overflow=0
+      画面の明るさ: 平均 103.2 / ばらつき 91.1
+      注意: 第一候補では開始できなかったため、別の方法で録画しました: DdaGrab + libx264: FFmpeg（映像）が終了しました（コード -1313558101）。Device creation failed: -1313558101. / Failed to set value 'd3d11va=cap:0' for option 'init_hw_device': Unknown error occurred / Error parsing global options: Unknown error occurred / GfxCapture + libx264: FFmpeg（映像）が終了しました（コード -1313558101）。Device creation failed: -1313558101. / Failed to set value 'd3d11va=cap' for option 'init_hw_device': Unknown error occurred / Error parsing global options: Unknown error occurred
+OK  マイクだけ
+      1024x768 30fps 4.70秒 458 KB / gdigrab + libx264
+      コマ: 書き出し 106 / 複製 0 / 欠落 0
+      音声: aac 48000Hz 2ch 4.67秒 / マイク 44100Hz 1ch 最大音量 0.500
+        マイク: packets=477 reanchors=0 zeroFilled=0 inserted=0 dropped=0 adjusted=313 overflow=0
+      画面の明るさ: 平均 57.8 / ばらつき 52.9
+      注意: 第一候補では開始できなかったため、別の方法で録画しました: DdaGrab + libx264: FFmpeg（映像）が終了しました（コード -1313558101）。Device creation failed: -1313558101. / Failed to set value 'd3d11va=cap:0' for option 'init_hw_device': Unknown error occurred / Error parsing global options: Unknown error occurred / GfxCapture + libx264: FFmpeg（映像）が終了しました（コード -1313558101）。Device creation failed: -1313558101. / Failed to set value 'd3d11va=cap' for option 'init_hw_device': Unknown error occurred / Error parsing global options: Unknown error occurred
+OK  PC の音＋マイク
+      1024x768 30fps 4.70秒 458 KB / gdigrab + libx264
+      コマ: 書き出し 108 / 複製 0 / 欠落 0
+      音声: aac 48000Hz 2ch 4.67秒 / PC の音 48000Hz 2ch 最大音量 0.500 / マイク 44100Hz 1ch 最大音量 0.500
+        PC の音: packets=478 reanchors=0 zeroFilled=0 inserted=0 dropped=0 adjusted=306 overflow=0
+        マイク: packets=478 reanchors=0 zeroFilled=0 inserted=0 dropped=0 adjusted=294 overflow=0
+      画面の明るさ: 平均 57.8 / ばらつき 52.9
+      注意: 第一候補では開始できなかったため、別の方法で録画しました: DdaGrab + libx264: FFmpeg（映像）が終了しました（コード -1313558101）。Device creation failed: -1313558101. / Failed to set value 'd3d11va=cap:0' for option 'init_hw_device': Unknown error occurred / Error parsing global options: Unknown error occurred / GfxCapture + libx264: FFmpeg（映像）が終了しました（コード -1313558101）。Device creation failed: -1313558101. / Failed to set value 'd3d11va=cap' for option 'init_hw_device': Unknown error occurred / Error parsing global options: Unknown error occurred
+NG  音ズレの測定（ddagrab）
+      録画を開始できませんでした
+      DdaGrab + libx264: FFmpeg（映像）が終了しました（コード -1313558101）。Device creation failed: -1313558101. / Failed to set value 'd3d11va=cap:0' for option 'init_hw_device': Unknown error occurred / Error parsing global options: Unknown error occurred
+NG  音ズレの測定（gfxcapture）
+      録画を開始できませんでした
+      GfxCapture + libx264: FFmpeg（映像）が終了しました（コード -1313558101）。Device creation failed: -1313558101. / Failed to set value 'd3d11va=cap' for option 'init_hw_device': Unknown error occurred / Error parsing global options: Unknown error occurred
+OK  音ズレの測定（gdigrab）
+      映像の遅れ 中央値 -6.9 ms（最小 -23.6 / 最大 -6.9、9 回）
+      gdigrab + libx264 / 60fps / 点滅 9 回・音 9 回
+
+[環境]
+アプリ: ScreenRec test
+OS: Microsoft Windows 10.0.26100 (X64)
+FFmpeg: D:\a\_temp\ffmpeg\ffmpeg.exe
+  ffmpeg version n9.1-55-g7b14643730-20261218 Copyright (c) 2000-2026 the FFmpeg developers | ddagrab=True gfxcapture=True(dup=False) gdigrab=True x11grab=False encoders=235
+使えるエンコーダー: libx264(v0)
+画面 1: \\.\DISPLAY1 1024x768+0+0 adapter=0 output=0 dpi=96 [メイン] Microsoft Basic Render Driver
+ウィンドウ: 0x20144 "ScreenRecTestFlasher" (pwsh) 480x360+40+40
