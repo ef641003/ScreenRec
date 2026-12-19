@@ -47,6 +47,20 @@ public sealed class SelfTestReport
     }
 }
 
+/// <summary>音ズレの測定に使う「毎秒ちょうどに 0.1 秒だけ白く光る場所」。呼び出し側が画面に用意する。</summary>
+public sealed class SyncTarget : IDisposable
+{
+    public required MonitorInfo Monitor { get; init; }
+    /// <summary>光る場所（モニターの左上からの実ピクセル）。</summary>
+    public required PixelRect Region { get; init; }
+    public Action? OnDispose { get; init; }
+
+    public void Dispose()
+    {
+        try { OnDispose?.Invoke(); } catch { /* 無視 */ }
+    }
+}
+
 public sealed class SelfTestOptions
 {
     public required FfmpegTools Tools { get; init; }
@@ -61,6 +75,8 @@ public sealed class SelfTestOptions
     public Func<IAudioCaptureSource?>? MicrophoneFactory { get; init; }
     /// <summary>試す取り込み方法。null なら、この PC で使えるものをすべて。</summary>
     public IReadOnlyList<CaptureBackend>? Backends { get; init; }
+    /// <summary>音ズレの測定用の点滅を画面に出す。null なら測定しない。出せなければ null を返す。</summary>
+    public Func<SyncTarget?>? SyncTargetFactory { get; init; }
     public double RecordSeconds { get; init; } = 4.0;
     public Action<string>? Progress { get; init; }
     public string AppVersion { get; init; } = "";
@@ -217,6 +233,12 @@ public static class SelfTest
         {
             report.Items.Add(new SelfTestItem("マイク", SelfTestStatus.Skipped, "マイクが指定されていないため対象外"));
         }
+
+        // 8. 音ズレの測定（取り込み方法ごと）
+        if (o.SyncTargetFactory != null)
+        {
+            await ctx.MeasureSyncAsync(o.SyncTargetFactory, backends).ConfigureAwait(false);
+        }
     }
 
     private sealed class Context
@@ -288,15 +310,17 @@ public static class SelfTest
                 RecordingStats? last = null;
                 session.StatsUpdated += s => last = s;
                 await session.StartAsync(_ct).ConfigureAwait(false);
-                float[] peaks;
                 try
                 {
                     await Task.Delay(TimeSpan.FromSeconds(_o.RecordSeconds), _ct).ConfigureAwait(false);
                 }
-                finally
+                catch (OperationCanceledException)
                 {
-                    peaks = session.TakeAudioPeaks();
+                    // 中止されたときも、録画は止めてから抜ける
+                    await session.StopAsync().ConfigureAwait(false);
+                    throw;
                 }
+                float[] peaks = session.TakeAudioPeaks();
                 var result = await session.StopAsync().ConfigureAwait(false);
                 item = await EvaluateAsync(name, result, last, peaks, sources, fps, expectWidth, expectHeight, notes).ConfigureAwait(false);
             }
@@ -322,6 +346,118 @@ public static class SelfTest
             }
             _report.Items.Add(item);
             _log.Info($"動作チェック [{item.Status}] {item.Name}: {item.Detail.Replace('\n', ' ')}");
+        }
+
+        /// <summary>
+        /// 画面の点滅（毎秒ちょうど）と合成した合図の音（毎秒ちょうど、スピーカーからは出ない）を一緒に録画し、
+        /// 映像が音声より何ミリ秒遅れて記録されるかを取り込み方法ごとに測る。
+        /// </summary>
+        public async Task MeasureSyncAsync(Func<SyncTarget?> factory, IReadOnlyList<CaptureBackend> backends)
+        {
+            const int fps = 60;
+            const double seconds = 8.0;
+            _ct.ThrowIfCancellationRequested();
+            _progress("音ズレを測定しています");
+            SyncTarget? target;
+            try
+            {
+                target = factory();
+            }
+            catch (Exception ex)
+            {
+                _log.Error("音ズレの測定の準備で例外", ex);
+                target = null;
+            }
+            if (target == null)
+            {
+                _report.Items.Add(new SelfTestItem("音ズレの測定", SelfTestStatus.Skipped, "測定用の点滅を画面に出せないため対象外"));
+                return;
+            }
+
+            using (target)
+            {
+                await Task.Delay(1200, _ct).ConfigureAwait(false);
+                var captureTarget = CaptureTarget.ForRegion(target.Monitor, RegionMath.Normalize(target.Region, target.Monitor.Bounds.Width, target.Monitor.Bounds.Height));
+                foreach (var backend in backends.Where(b => b != CaptureBackend.TestSrc))
+                {
+                    _ct.ThrowIfCancellationRequested();
+                    string name = $"音ズレの測定（{SelfTest.BackendName(backend)}）";
+                    _progress(name);
+                    SelfTestItem item;
+                    using var beep = new ToneSource("合図の音", new AudioFormat(48000, 2), 1000, beepOnUtcSeconds: true, amplitude: 0.8f);
+                    try
+                    {
+                        var req = new RecordingRequest
+                        {
+                            Tools = _o.Tools,
+                            Caps = _caps,
+                            Target = captureTarget,
+                            Encoders = _encoders,
+                            Backends = new[] { backend },
+                            Fps = fps,
+                            AudioSources = new IAudioCaptureSource[] { beep },
+                            OutputFolder = _o.WorkDir,
+                            BaseName = $"check_{++_serial:00}_sync_{backend}".ToLowerInvariant(),
+                            LogDir = _o.LogDir,
+                            MinFreeBytes = 100L * 1024 * 1024,
+                            X11Display = _o.X11Display,
+                        };
+                        var session = new RecordingSession(req, _log);
+                        await session.StartAsync(_ct).ConfigureAwait(false);
+                        try
+                        {
+                            await Task.Delay(TimeSpan.FromSeconds(seconds), _ct).ConfigureAwait(false);
+                        }
+                        catch (OperationCanceledException)
+                        {
+                            // 中止されたときも、録画は止めてから抜ける
+                            await session.StopAsync().ConfigureAwait(false);
+                            throw;
+                        }
+                        var result = await session.StopAsync().ConfigureAwait(false);
+                        if (!result.Success || result.FilePath == null)
+                        {
+                            item = new SelfTestItem(name, SelfTestStatus.Failed, "録画を保存できませんでした: " + result.Message);
+                        }
+                        else
+                        {
+                            double[] brightness = await MediaAnalysis.FrameBrightnessAsync(_o.Tools, result.FilePath, _ct).ConfigureAwait(false);
+                            short[] pcm = await MediaAnalysis.DecodeAudioAsync(_o.Tools, result.FilePath, _ct).ConfigureAwait(false);
+                            var video = MediaAnalysis.VideoOnsets(brightness, fps);
+                            var audio = MediaAnalysis.AudioOnsets(pcm, 48000);
+                            var sync = MediaAnalysis.MeasureSync(video, audio, 4);
+                            string how = $"{SelfTest.BackendName(result.Backend)} + {result.Encoder?.FfmpegName} / {fps}fps / 点滅 {video.Count} 回・音 {audio.Count} 回";
+                            if (sync == null)
+                            {
+                                item = new SelfTestItem(name, SelfTestStatus.Failed, "点滅と音の対応が取れず、測定できませんでした\n" + how, result.FilePath);
+                            }
+                            else
+                            {
+                                // 点滅を画面に出す側の遅れ（画面の更新 1〜2 回ぶん）と 1 コマぶんの刻みがあるので、数十ミリ秒の遅れは正常
+                                bool ok = sync.MedianSeconds >= -0.060 && sync.MedianSeconds <= 0.120;
+                                string detail = sync + "\n" + how;
+                                if (!ok) detail += "\n問題: ずれが大きすぎます（目安は −60〜+120 ms）";
+                                item = new SelfTestItem(name, ok ? SelfTestStatus.Ok : SelfTestStatus.Failed, detail, result.FilePath);
+                            }
+                        }
+                    }
+                    catch (RecordingStartException ex)
+                    {
+                        item = new SelfTestItem(name, SelfTestStatus.Failed, "録画を開始できませんでした\n" + string.Join("\n", ex.Attempts.Count > 0 ? ex.Attempts : new[] { ex.Message }));
+                    }
+                    catch (OperationCanceledException)
+                    {
+                        throw;
+                    }
+                    catch (Exception ex)
+                    {
+                        _log.Error("音ズレの測定で例外: " + name, ex);
+                        item = new SelfTestItem(name, SelfTestStatus.Failed, ex.GetType().Name + ": " + ex.Message);
+                    }
+                    _report.Items.Add(item);
+                    _log.Info($"動作チェック [{item.Status}] {item.Name}: {item.Detail.Replace('\n', ' ')}");
+                }
+            }
         }
 
         private IAudioCaptureSource? TryCreate(Func<IAudioCaptureSource?>? factory, string label, List<string> notes)

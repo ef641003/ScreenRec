@@ -66,6 +66,8 @@
         </Style>
     </Window.Resources>
 
+    <!-- 画面が小さい（拡大率が高い）PC では縦に入りきらないので、はみ出すぶんはスクロールできるようにする -->
+    <ScrollViewer VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled" Focusable="False">
     <StackPanel Margin="14,12,14,12">
 
         <!-- 録画するもの -->
@@ -194,4 +196,5 @@
             <TextBlock x:Name="VersionText" VerticalAlignment="Center" Foreground="#9CA3AF" FontSize="11" />
         </DockPanel>
     </StackPanel>
+    </ScrollViewer>
 </Window>

@@ -77,6 +77,8 @@ public partial class MainWindow : Window
         _timer.Tick += OnTimerTick;
 
         VersionText.Text = "バージョン " + App.VersionText;
+        // 画面の作業領域より縦に大きくならないようにする（入りきらないぶんはスクロール）
+        MaxHeight = Math.Max(400, SystemParameters.WorkArea.Height);
         RestoreWindowPosition();
 
         SourceInitialized += OnSourceInitialized;
@@ -943,7 +945,7 @@ public partial class MainWindow : Window
     {
         if (_busy || IsRecording) return;
         var answer = MessageBox.Show(this,
-            "短い録画を十数本行って、この PC で正しく録画できるかを確かめます（2 分ほどかかります）。\n\nチェック中は画面と音が録画されます。チェック用のファイルは、次のチェックのときに消します。\n\n始めますか？",
+            "短い録画を 20 本ほど行って、この PC で正しく録画できるかと、音ズレの大きさを確かめます（3 分ほどかかります）。\n\nチェック中は画面と音が録画されます。途中、画面の左上に点滅する小さな画面が出ます。チェック用のファイルは、次のチェックのときに消します。\n\n始めますか？",
             "動作チェック", MessageBoxButton.OKCancel, MessageBoxImage.Information);
         if (answer != MessageBoxResult.OK) return;
 

@@ -146,6 +146,13 @@ public static class WindowsTests
                 MicrophoneFactory = () => new ToneSource("マイク", new AudioFormat(44100, 1), 1000),
                 RecordSeconds = 4,
                 AppVersion = "test",
+                // 音ズレの測定には、すでに表示している点滅ウィンドウをそのまま使う
+                SyncTargetFactory = window == null ? null : () =>
+                {
+                    var monitors = MonitorEnumerator.GetMonitors(TestEnv.Log);
+                    var primary = monitors.First(m => m.IsPrimary);
+                    return new SyncTarget { Monitor = primary, Region = window.Bounds.Offset(-primary.Bounds.X, -primary.Bounds.Y) };
+                },
             };
             var report = await SelfTest.RunAsync(options, TestEnv.Log);
             string text = report.ToText();
@@ -159,6 +166,7 @@ public static class WindowsTests
             Check.Equal(SelfTestStatus.Ok, Item("画面全体 60fps").Status);
             Check.Equal(SelfTestStatus.Ok, Item("マイクだけ").Status);
             Check.Equal(SelfTestStatus.Ok, Item("PC の音＋マイク").Status);
+            if (window != null) Check.Equal(SelfTestStatus.Ok, Item("音ズレの測定（gdigrab）").Status);
             // ほかの取り込み方法（ddagrab・gfxcapture）は、GPU の無い試験環境では動かないことがある。結果は上の一覧で確認する
             int failed = report.Items.Count(i => i.Status == SelfTestStatus.Failed);
             Console.WriteLine($"           失敗 {failed} 件（gdigrab 以外の失敗は、この環境の制約の可能性あり）");

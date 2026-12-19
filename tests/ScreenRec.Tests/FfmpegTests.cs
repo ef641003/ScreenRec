@@ -316,6 +316,21 @@ public static class FfmpegIntegrationTests
             RecordSeconds = 3,
             X11Display = Environment.GetEnvironmentVariable("DISPLAY") ?? ":99",
             AppVersion = "test",
+            // 音ズレの測定: 測定のときだけ、仮想画面を点滅させる
+            SyncTargetFactory = () =>
+            {
+                var flasher = SyncTests.StartFlasher(dir, Environment.GetEnvironmentVariable("DISPLAY") ?? ":99");
+                return new SyncTarget
+                {
+                    Monitor = monitor,
+                    Region = new PixelRect(0, 0, 320, 240),
+                    OnDispose = () =>
+                    {
+                        try { flasher.Kill(true); } catch { /* 無視 */ }
+                        flasher.Dispose();
+                    },
+                };
+            },
         };
         var report = await SelfTest.RunAsync(options, TestEnv.Log);
         string text = report.ToText();
@@ -325,5 +340,8 @@ public static class FfmpegIntegrationTests
         Check.True(report.OkCount >= 6, "成功した項目が少ない: " + report.Summary);
         Check.True(report.Items.Any(i => i.Name.Contains("x11grab") && i.Status == SelfTestStatus.Ok), "x11grab の項目が無い");
         Check.True(report.Items.Any(i => i.Name == "PC の音＋マイク" && i.Status == SelfTestStatus.Ok), "音声を混ぜる項目が無い");
+        var sync = report.Items.FirstOrDefault(i => i.Name == "音ズレの測定（x11grab）");
+        Check.True(sync != null && sync.Status == SelfTestStatus.Ok, "音ズレの測定の項目が無い、または失敗: " + sync?.Detail);
+        Check.Contains("映像の遅れ 中央値", sync!.Detail);
     }
 }

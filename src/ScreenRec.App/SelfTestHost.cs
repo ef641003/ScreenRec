@@ -56,6 +56,31 @@ internal static class SelfTestHost
             Func<IAudioCaptureSource?>? micFactory = null;
             if (WasapiSource.HasDefaultDevice(false)) micFactory = () => new WasapiSource("マイク", false, microphoneId, log);
 
+            // 音ズレの測定: メインの画面の左上に、毎秒光る小さな画面を出す
+            Func<SyncTarget?> syncFactory = () =>
+            {
+                var primary = monitors.Find(m => m.IsPrimary) ?? (monitors.Count > 0 ? monitors[0] : null);
+                if (primary == null || primary.Bounds.Width < 480 || primary.Bounds.Height < 360) return null;
+                var region = new PixelRect(40, 40, 320, 240);
+                SyncFlasherWindow? flasher = null;
+                targetWindow.Dispatcher.Invoke(() =>
+                {
+                    flasher = new SyncFlasherWindow(region.Offset(primary.Bounds.X, primary.Bounds.Y));
+                    flasher.Show();
+                    flasher.StartFlashing();
+                });
+                return new SyncTarget
+                {
+                    Monitor = primary,
+                    Region = region,
+                    OnDispose = () => targetWindow.Dispatcher.Invoke(() =>
+                    {
+                        flasher?.StopFlashing();
+                        flasher?.Close();
+                    }),
+                };
+            };
+
             var options = new SelfTestOptions
             {
                 Tools = tools,
@@ -65,6 +90,7 @@ internal static class SelfTestHost
                 Window = window,
                 SystemAudioFactory = systemFactory,
                 MicrophoneFactory = micFactory,
+                SyncTargetFactory = syncFactory,
                 Progress = progress,
                 AppVersion = App.VersionText,
             };

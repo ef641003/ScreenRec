@@ -12,7 +12,7 @@ namespace ScreenRec.Tests;
 /// </summary>
 public static class SyncTests
 {
-    private const string FlasherScript = """
+    internal const string FlasherScript = """
         #!/bin/bash
         export DISPLAY="$1"
         xsetroot -solid black
@@ -25,6 +25,14 @@ public static class SyncTests
           xsetroot -solid black
         done
         """;
+
+    /// <summary>仮想画面全体を毎秒ちょうどに点滅させる（Linux の試験用）。返したプロセスを止めると点滅も止まる。</summary>
+    internal static Process StartFlasher(string dir, string display)
+    {
+        string script = Path.Combine(dir, "flasher.sh");
+        File.WriteAllText(script, FlasherScript.Replace("\r\n", "\n"));
+        return Process.Start(new ProcessStartInfo("bash") { ArgumentList = { script, display }, UseShellExecute = false })!;
+    }
 
     private static async Task<(double Median, double Min, double Max, int Count)> MeasureAsync(string name, int audioOffsetMs, int fps)
     {
