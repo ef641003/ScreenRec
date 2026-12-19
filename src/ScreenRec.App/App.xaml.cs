@@ -40,6 +40,14 @@ public partial class App : Application
             Paths ??= AppPaths.Resolve(Path.GetTempPath());
         }
 
+        try
+        {
+            // 録画の開始・停止が重なっても待たされないよう、スレッドプールに余裕を持たせる
+            ThreadPool.GetMinThreads(out int workers, out int io);
+            ThreadPool.SetMinThreads(Math.Max(workers, 16), Math.Max(io, 16));
+        }
+        catch { /* 無視 */ }
+
         DispatcherUnhandledException += (_, args) =>
         {
             Log.Error("画面の処理で予期しない問題", args.Exception);

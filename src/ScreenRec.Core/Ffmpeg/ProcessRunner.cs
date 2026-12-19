@@ -33,19 +33,42 @@ public static class ProcessRunner
         return psi;
     }
 
+    /// <summary>
+    /// 子プロセスの出力を 1 行ずつ読む専用のスレッドを作る。
+    /// Windows では、標準出力・標準エラーの非同期読み取り（BeginOutputReadLine など）がスレッドプールのスレッドを
+    /// 1 本ずつ塞ぐ。プールが詰まると読み取りが遅れ、FFmpeg は出力の書き込み待ちで止まり、進行状況も停止の合図（q）も
+    /// 届かなくなる。そのため、プールに頼らず専用のスレッドで読む。
+    /// </summary>
+    public static Thread StartLineReader(StreamReader reader, Action<string> onLine, string name)
+    {
+        var thread = new Thread(() =>
+        {
+            try
+            {
+                string? line;
+                while ((line = reader.ReadLine()) != null) onLine(line);
+            }
+            catch
+            {
+                // プロセスが終了した、またはパイプが閉じた
+            }
+        })
+        { IsBackground = true, Name = name };
+        thread.Start();
+        return thread;
+    }
+
     /// <summary>プロセスを最後まで走らせて出力を集める。timeout を過ぎたら止める。</summary>
     public static async Task<ProcessResult> RunAsync(string file, IEnumerable<string> args, TimeSpan timeout, CancellationToken ct = default)
     {
         using var p = new Process { StartInfo = CreateStartInfo(file, args) };
         var so = new StringBuilder();
         var se = new StringBuilder();
-        p.OutputDataReceived += (_, e) => { if (e.Data != null) lock (so) so.AppendLine(e.Data); };
-        p.ErrorDataReceived += (_, e) => { if (e.Data != null) lock (se) se.AppendLine(e.Data); };
 
         p.Start();
         try { p.StandardInput.Close(); } catch { /* 無視 */ }
-        p.BeginOutputReadLine();
-        p.BeginErrorReadLine();
+        var outReader = StartLineReader(p.StandardOutput, line => { lock (so) so.AppendLine(line); }, "stdout " + Path.GetFileName(file));
+        var errReader = StartLineReader(p.StandardError, line => { lock (se) se.AppendLine(line); }, "stderr " + Path.GetFileName(file));
 
         using var cts = CancellationTokenSource.CreateLinkedTokenSource(ct);
         cts.CancelAfter(timeout);
@@ -62,6 +85,9 @@ public static class ProcessRunner
         }
 
         try { p.WaitForExit(3000); } catch { /* 無視 */ }
+        // 出力を最後まで読み切る（プロセスが終われば、読み取りはすぐ終わる）
+        outReader.Join(3000);
+        errReader.Join(3000);
         int code = -1;
         try { if (p.HasExited) code = p.ExitCode; } catch { /* 無視 */ }
         string o, e2;

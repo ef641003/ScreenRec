@@ -93,6 +93,15 @@ public sealed class RecordingSession
         public required string Name;
         public readonly Queue<string> ErrTail = new();
         public volatile ProgressSnapshot? LastProgress;
+        public Thread? OutReader;
+        public Thread? ErrReader;
+
+        /// <summary>出力の読み取りが終わるのを待つ（プロセスの終了後に呼ぶ）。</summary>
+        public void JoinReaders(int milliseconds)
+        {
+            try { OutReader?.Join(milliseconds); } catch { /* 無視 */ }
+            try { ErrReader?.Join(milliseconds); } catch { /* 無視 */ }
+        }
 
         public string Tail(int lines)
         {
@@ -322,27 +331,24 @@ public sealed class RecordingSession
         var p = new Process { StartInfo = ProcessRunner.CreateStartInfo(_req.Tools.FfmpegPath, args), EnableRaisingEvents = true };
         var proc = new FfmpegProc { Process = p, Name = name };
         var parser = new ProgressParser();
-        p.OutputDataReceived += (_, e) =>
+        p.Start();
+        // 出力は専用のスレッドで読む（ProcessRunner.StartLineReader の説明を参照）
+        proc.OutReader = ProcessRunner.StartLineReader(p.StandardOutput, line =>
         {
-            ProgressSnapshot? snap;
-            lock (parser) snap = parser.Feed(e.Data);
+            var snap = parser.Feed(line);
             if (snap == null) return;
             proc.LastProgress = snap;
             onProgress(proc, snap);
-        };
-        p.ErrorDataReceived += (_, e) =>
+        }, "ffmpeg stdout " + name);
+        proc.ErrReader = ProcessRunner.StartLineReader(p.StandardError, line =>
         {
-            if (e.Data == null) return;
             lock (proc.ErrTail)
             {
-                proc.ErrTail.Enqueue(e.Data);
+                proc.ErrTail.Enqueue(line);
                 while (proc.ErrTail.Count > 40) proc.ErrTail.Dequeue();
             }
-            WriteFfmpegLog($"[{name}] {e.Data}");
-        };
-        p.Start();
-        p.BeginOutputReadLine();
-        p.BeginErrorReadLine();
+            WriteFfmpegLog($"{DateTime.Now:HH:mm:ss.fff} [{name}] {line}");
+        }, "ffmpeg stderr " + name);
         return proc;
     }
 
@@ -432,6 +438,9 @@ public sealed class RecordingSession
 
             ct.ThrowIfCancellationRequested();
             string reason;
+            // 終了したプロセスの出力を読み切ってから、理由の文を作る
+            if (first == videoExit) at.Video.JoinReaders(500);
+            else if (first == audioExit) at.Audio?.JoinReaders(500);
             if (first == videoExit)
                 reason = $"FFmpeg（映像）が終了しました（コード {SafeExitCode(at.Video.Process)}）。{at.Video.Tail(3)}";
             else if (first == audioExit && at.Audio != null)
@@ -496,6 +505,7 @@ public sealed class RecordingSession
                 if (ct.IsCancellationRequested) return;
                 if (done == videoExit)
                 {
+                    at.Video.JoinReaders(500);
                     int code = SafeExitCode(at.Video.Process);
                     _log.Warn($"FFmpeg（映像）が録画中に終了しました（コード {code}）: {at.Video.Tail(3)}");
                     _ = StopAsync(code == 0 ? StopReason.SourceEnded : StopReason.FfmpegFailed);
@@ -504,6 +514,7 @@ public sealed class RecordingSession
                 if (audioExit != null && done == audioExit)
                 {
                     audioReported = true;
+                    at.Audio!.JoinReaders(500);
                     _log.Warn($"FFmpeg（音声）が録画中に終了しました（コード {SafeExitCode(at.Audio!.Process)}）: {at.Audio.Tail(3)}");
                     _warnings.Add("音声の録音が途中で止まりました。映像は最後まで録画しています");
                     continue;
@@ -654,7 +665,7 @@ public sealed class RecordingSession
             ProcessRunner.TryKill(p);
             try { p.WaitForExit(5000); } catch { /* 無視 */ }
         }
-        try { p.WaitForExit(2000); } catch { /* 出力の読み取り完了待ち */ }
+        proc.JoinReaders(2000);
         return SafeExitCode(p);
     }
 

@@ -16,7 +16,7 @@ public static class WindowsTests
     private const string FlasherTitle = "ScreenRecTestFlasher";
     private static readonly PixelRect FlasherRect = new(40, 40, 480, 360);
 
-    /// <summary>毎秒ちょうどに 100ms だけ白く光るウィンドウ（PowerShell 7 で動かす）。</summary>
+    /// <summary>毎秒ちょうどに 100ms だけ白く光るウィンドウ（PowerShell 7 で動かす）。ふだんは濃い灰色（真っ黒だと「画面が真っ黒」の検出に掛かる）。</summary>
     private static readonly string FlasherScript = $$"""
         Add-Type -AssemblyName System.Windows.Forms
         Add-Type -AssemblyName System.Drawing
@@ -28,7 +28,7 @@ public static class WindowsTests
         $form.Size = New-Object System.Drawing.Size({{FlasherRect.Width}}, {{FlasherRect.Height}})
         $form.TopMost = $true
         $form.ShowInTaskbar = $true
-        $form.BackColor = [System.Drawing.Color]::Black
+        $form.BackColor = [System.Drawing.Color]::FromArgb(48, 48, 48)
         $form.Show()
         [System.Windows.Forms.Application]::DoEvents()
         while ($true) {
@@ -43,7 +43,7 @@ public static class WindowsTests
             $form.Refresh()
             $end = $next.AddMilliseconds(100)
             while ([DateTime]::UtcNow -lt $end) { Start-Sleep -Milliseconds 2 }
-            $form.BackColor = [System.Drawing.Color]::Black
+            $form.BackColor = [System.Drawing.Color]::FromArgb(48, 48, 48)
             $form.Refresh()
         }
         """;
