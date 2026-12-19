@@ -373,6 +373,17 @@ public static class CommandBuilderTests
     }
 
     [Test]
+    public static void NoInputThreadQueueOption_ForFfmpeg9()
+    {
+        // FFmpeg 9 は入力に付けた -thread_queue_size をエラーにする（録画がまったく始まらなくなる）
+        var mon = CaptureTarget.ForMonitor(Monitor());
+        foreach (var backend in new[] { CaptureBackend.DdaGrab, CaptureBackend.GfxCapture, CaptureBackend.GdiGrab, CaptureBackend.X11Grab, CaptureBackend.TestSrc })
+            Check.False(RecordCommandBuilder.BuildVideo(Plan(backend, mon)).Contains("-thread_queue_size"), backend.ToString());
+        var audio = RecordCommandBuilder.BuildAudio(new[] { new AudioPipeInput("p0", 48000, 2), new AudioPipeInput("p1", 44100, 1) }, "o.m4a");
+        Check.False(audio.Contains("-thread_queue_size"), "音声");
+    }
+
+    [Test]
     public static void SetPts_UsesInvariantNumberFormat()
     {
         var saved = CultureInfo.CurrentCulture;

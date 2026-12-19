@@ -86,7 +86,7 @@ public static class RecordCommandBuilder
                 var r = AbsoluteRect(p.Target);
                 a.AddRange(new[]
                 {
-                    "-f", "gdigrab", "-thread_queue_size", "64", "-framerate", Inv.I(p.Fps),
+                    "-f", "gdigrab", "-framerate", Inv.I(p.Fps),
                     "-draw_mouse", p.CaptureCursor ? "1" : "0",
                     "-offset_x", Inv.I(r.X), "-offset_y", Inv.I(r.Y),
                     "-video_size", $"{Inv.I(r.Width)}x{Inv.I(r.Height)}",
@@ -100,7 +100,7 @@ public static class RecordCommandBuilder
                 var r = AbsoluteRect(p.Target);
                 a.AddRange(new[]
                 {
-                    "-f", "x11grab", "-thread_queue_size", "64", "-framerate", Inv.I(p.Fps),
+                    "-f", "x11grab", "-framerate", Inv.I(p.Fps),
                     "-draw_mouse", p.CaptureCursor ? "1" : "0",
                     "-video_size", $"{Inv.I(r.Width)}x{Inv.I(r.Height)}",
                     "-i", $"{p.X11Display}+{Inv.I(r.X)},{Inv.I(r.Y)}",
@@ -156,7 +156,8 @@ public static class RecordCommandBuilder
             var ai = inputs[i];
             a.AddRange(new[]
             {
-                "-thread_queue_size", "1024", "-probesize", "32", "-analyzeduration", "0",
+                // 入力ごとの -thread_queue_size は FFmpeg 9 で受け付けなくなったので付けない
+                "-probesize", "32", "-analyzeduration", "0",
                 "-f", "f32le", "-ar", Inv.I(ai.SampleRate), "-ch_layout", ChannelLayout(ai.Channels),
                 "-i", ai.PipePath,
             });
